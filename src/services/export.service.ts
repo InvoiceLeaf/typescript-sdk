@@ -33,8 +33,8 @@ export const create = (apiClient: ApiClient) => ({
     spaceId: string,
     params?: ExportListParams,
     options?: RequestOptions
-  ): Promise<ExportList> {
-    return apiClient.get<ExportList>(spacePath(spaceId), {
+  ): Promise<Export[]> {
+    return apiClient.get<Export[]>(spacePath(spaceId), {
       ...options,
       params: params as Record<string, string | number | boolean>,
     });

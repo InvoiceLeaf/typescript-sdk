@@ -1,340 +1,150 @@
 /**
  * Organization API Service
- * Operations for organization, member, and billing management
  */
 
 import type { ApiClient } from '../client';
 import type { RequestOptions, UploadProgress } from '../config';
 import type {
+  ListParams,
   Organization,
   OrganizationCreateDto,
-  OrganizationUpdateDto,
   OrganizationList,
   OrganizationMember,
   OrganizationMemberCreateDto,
-  OrganizationMemberUpdateDto,
   OrganizationMemberList,
+  OrganizationMemberUpdateDto,
+  OrganizationUpdateDto,
   StripePayment,
   StripePaymentList,
-  ListParams,
-  OrganizationAdmin,
-  OrganizationAdminList,
-  OrganizationAdminUpdateDto,
-  OrganizationListParams,
-  OrganizationStats,
 } from '../types/api';
 
 const BASE_PATH = '/organizations';
 
-/**
- * Organization API endpoints
- */
+function toListQuery(params?: ListParams): string {
+  const queryParams = new URLSearchParams();
+  if (params?.sort) queryParams.set('sort', params.sort);
+  if (params?.order) queryParams.set('order', params.order);
+  if (params?.page !== undefined) queryParams.set('page', params.page.toString());
+  if (params?.limit !== undefined) queryParams.set('limit', params.limit.toString());
+
+  const query = queryParams.toString();
+  return query ? `?${query}` : '';
+}
+
 export const create = (apiClient: ApiClient) => ({
-  // ==================== Organization CRUD ====================
-
-  /**
-   * List all organizations the current user is a member of
-   * @param params - Pagination and sorting options
-   * @param options - Request options (timeout, retries, etc.)
-   * @returns Paginated list of organizations
-   */
-  list: async (
-    params?: ListParams,
-    options?: RequestOptions
-  ): Promise<OrganizationList> => {
-    const queryParams = new URLSearchParams();
-    if (params?.sort) queryParams.set('sort', params.sort);
-    if (params?.order) queryParams.set('order', params.order);
-    if (params?.page !== undefined)
-      queryParams.set('page', params.page.toString());
-    if (params?.limit !== undefined)
-      queryParams.set('limit', params.limit.toString());
-
-    const query = queryParams.toString();
-    return apiClient.get<OrganizationList>(
-      `${BASE_PATH}${query ? `?${query}` : ''}`,
-      options
-    );
+  list(params?: ListParams, options?: RequestOptions): Promise<OrganizationList> {
+    return apiClient.get<OrganizationList>(`${BASE_PATH}${toListQuery(params)}`, options);
   },
 
-  /**
-   * Create a new organization
-   * The authenticated user automatically becomes the owner
-   * @param data - Organization creation data
-   * @returns The created organization
-   */
-  create: async (data: OrganizationCreateDto): Promise<Organization> => {
-    return apiClient.post<Organization>(BASE_PATH, data);
+  create(data: OrganizationCreateDto, options?: RequestOptions): Promise<Organization> {
+    return apiClient.post<Organization>(BASE_PATH, data, options);
   },
 
-  /**
-   * Get an organization by ID
-   * User must be a member of the organization
-   * @param id - Organization ID
-   * @returns The organization
-   */
-  get: async (id: string): Promise<Organization> => {
-    return apiClient.get<Organization>(`${BASE_PATH}/${id}`);
+  get(id: string, options?: RequestOptions): Promise<Organization> {
+    return apiClient.get<Organization>(`${BASE_PATH}/${encodeURIComponent(id)}`, options);
   },
 
-  /**
-   * Update an organization
-   * Requires ADMIN permission
-   * @param id - Organization ID
-   * @param data - Update data
-   * @returns The updated organization
-   */
-  update: async (
+  update(
     id: string,
-    data: OrganizationUpdateDto
-  ): Promise<Organization> => {
-    return apiClient.put<Organization>(`${BASE_PATH}/${id}`, data);
+    data: OrganizationUpdateDto,
+    options?: RequestOptions
+  ): Promise<Organization> {
+    return apiClient.put<Organization>(`${BASE_PATH}/${encodeURIComponent(id)}`, data, options);
   },
 
-  /**
-   * Update an organization with optional logo upload
-   * Requires ADMIN permission
-   * @param id - Organization ID
-   * @param data - Update data
-   * @param logo - Optional logo file
-   * @param onProgress - Optional progress callback
-   * @returns The updated organization
-   */
-  updateWithLogo: async (
+  updateWithLogo(
     id: string,
     data: OrganizationUpdateDto,
     logo?: File,
-    onProgress?: (progress: UploadProgress) => void
-  ): Promise<Organization> => {
+    onProgress?: (progress: UploadProgress) => void,
+    options?: RequestOptions
+  ): Promise<Organization> {
     const formData = new FormData();
-    formData.append(
-      'organization',
-      new Blob([JSON.stringify(data)], { type: 'application/json' })
-    );
+    formData.append('organization', new Blob([JSON.stringify(data)], { type: 'application/json' }));
     if (logo) {
-      formData.append('file', logo);
+      formData.append('file', logo, logo.name);
     }
+
     return apiClient.uploadFormData<Organization>(
-      `${BASE_PATH}/${id}/logo`,
+      `${BASE_PATH}/${encodeURIComponent(id)}/logo`,
       formData,
       {
+        ...options,
         method: 'PUT',
         onProgress,
       }
     );
   },
 
-  /**
-   * Delete an organization
-   * Only the owner can delete
-   * @param id - Organization ID
-   */
-  delete: async (id: string): Promise<void> => {
-    return apiClient.delete(`${BASE_PATH}/${id}`);
+  delete(id: string, options?: RequestOptions): Promise<void> {
+    return apiClient.delete<void>(`${BASE_PATH}/${encodeURIComponent(id)}`, options);
   },
 
-  // ==================== Member Management ====================
-
-  /**
-   * List all members of an organization
-   * @param organizationId - Organization ID
-   * @param params - Pagination and sorting options
-   * @returns Paginated list of members
-   */
-  listMembers: async (
+  listMembers(
     organizationId: string,
-    params?: ListParams
-  ): Promise<OrganizationMemberList> => {
-    const queryParams = new URLSearchParams();
-    if (params?.sort) queryParams.set('sort', params.sort);
-    if (params?.order) queryParams.set('order', params.order);
-    if (params?.page !== undefined)
-      queryParams.set('page', params.page.toString());
-    if (params?.limit !== undefined)
-      queryParams.set('limit', params.limit.toString());
-
-    const query = queryParams.toString();
+    params?: ListParams,
+    options?: RequestOptions
+  ): Promise<OrganizationMemberList> {
     return apiClient.get<OrganizationMemberList>(
-      `${BASE_PATH}/${organizationId}/members${query ? `?${query}` : ''}`
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/members${toListQuery(params)}`,
+      options
     );
   },
 
-  /**
-   * Invite a new member to the organization
-   * Requires ADMIN permission
-   * @param organizationId - Organization ID
-   * @param data - Member invitation data
-   * @returns The invited member
-   */
-  inviteMember: async (
+  inviteMember(
     organizationId: string,
-    data: OrganizationMemberCreateDto
-  ): Promise<OrganizationMember> => {
+    data: OrganizationMemberCreateDto,
+    options?: RequestOptions
+  ): Promise<OrganizationMember> {
     return apiClient.post<OrganizationMember>(
-      `${BASE_PATH}/${organizationId}/members`,
-      data
-    );
-  },
-
-  /**
-   * Update a member's permission
-   * Requires ADMIN permission. Cannot change owner
-   * @param organizationId - Organization ID
-   * @param memberId - Member ID
-   * @param data - Updated permission
-   * @returns The updated member
-   */
-  updateMember: async (
-    organizationId: string,
-    memberId: string,
-    data: OrganizationMemberUpdateDto
-  ): Promise<OrganizationMember> => {
-    return apiClient.put<OrganizationMember>(
-      `${BASE_PATH}/${organizationId}/members/${memberId}`,
-      data
-    );
-  },
-
-  /**
-   * Remove a member from the organization
-   * Requires ADMIN permission. Cannot remove owner
-   * @param organizationId - Organization ID
-   * @param memberId - Member ID
-   */
-  removeMember: async (
-    organizationId: string,
-    memberId: string
-  ): Promise<void> => {
-    return apiClient.delete(
-      `${BASE_PATH}/${organizationId}/members/${memberId}`
-    );
-  },
-
-  // ==================== Payment History ====================
-
-  /**
-   * List payment history for the organization
-   * Requires BILLING permission
-   * @param organizationId - Organization ID
-   * @param params - Pagination and sorting options
-   * @returns Paginated list of payments
-   */
-  listPayments: async (
-    organizationId: string,
-    params?: ListParams
-  ): Promise<StripePaymentList> => {
-    const queryParams = new URLSearchParams();
-    if (params?.sort) queryParams.set('sort', params.sort);
-    if (params?.order) queryParams.set('order', params.order);
-    if (params?.page !== undefined)
-      queryParams.set('page', params.page.toString());
-    if (params?.limit !== undefined)
-      queryParams.set('limit', params.limit.toString());
-
-    const query = queryParams.toString();
-    return apiClient.get<StripePaymentList>(
-      `${BASE_PATH}/${organizationId}/payments${query ? `?${query}` : ''}`
-    );
-  },
-
-  /**
-   * Get a specific payment record
-   * Requires BILLING permission
-   * @param organizationId - Organization ID
-   * @param paymentId - Payment ID
-   * @returns The payment details
-   */
-  getPayment: async (
-    organizationId: string,
-    paymentId: string
-  ): Promise<StripePayment> => {
-    return apiClient.get<StripePayment>(
-      `${BASE_PATH}/${organizationId}/payments/${paymentId}`
-    );
-  },
-
-  // ==================== Admin Endpoints ====================
-
-  /**
-   * Search organizations (admin only)
-   * @param params - Search, filter, and pagination parameters
-   * @param options - Request options (timeout, retries, etc.)
-   * @returns Paginated list of organizations with admin details
-   */
-  adminSearch: async (
-    params?: OrganizationListParams,
-    options?: RequestOptions
-  ): Promise<OrganizationAdminList> => {
-    return apiClient.post<OrganizationAdminList>(
-      `${BASE_PATH}/admin/search`,
-      params ?? {},
-      options
-    );
-  },
-
-  /**
-   * Get an organization by ID (admin only)
-   * Returns full organization details including Stripe IDs
-   * @param id - Organization ID
-   * @param options - Request options (timeout, retries, etc.)
-   * @returns The organization with admin details
-   */
-  adminGet: async (
-    id: string,
-    options?: RequestOptions
-  ): Promise<OrganizationAdmin> => {
-    return apiClient.get<OrganizationAdmin>(
-      `${BASE_PATH}/admin/${encodeURIComponent(id)}`,
-      options
-    );
-  },
-
-  /**
-   * Update an organization (admin only)
-   * Allows updating all organization fields including Stripe IDs and status
-   * @param id - Organization ID
-   * @param data - Update data
-   * @param options - Request options (timeout, retries, etc.)
-   * @returns The updated organization with admin details
-   */
-  adminUpdate: async (
-    id: string,
-    data: OrganizationAdminUpdateDto,
-    options?: RequestOptions
-  ): Promise<OrganizationAdmin> => {
-    return apiClient.put<OrganizationAdmin>(
-      `${BASE_PATH}/admin/${encodeURIComponent(id)}`,
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/members`,
       data,
       options
     );
   },
 
-  /**
-   * Delete an organization (admin only)
-   * Removes organization and all associated data
-   * @param id - Organization ID
-   * @param options - Request options (timeout, retries, etc.)
-   */
-  adminDelete: async (id: string, options?: RequestOptions): Promise<void> => {
-    return apiClient.delete(
-      `${BASE_PATH}/admin/${encodeURIComponent(id)}`,
+  updateMember(
+    organizationId: string,
+    memberId: string,
+    data: OrganizationMemberUpdateDto,
+    options?: RequestOptions
+  ): Promise<OrganizationMember> {
+    return apiClient.put<OrganizationMember>(
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/members/${encodeURIComponent(memberId)}`,
+      data,
       options
     );
   },
 
-  /**
-   * Get organization statistics (admin only)
-   * Returns counts for spaces, documents, and members
-   * @param id - Organization ID
-   * @param options - Request options (timeout, retries, etc.)
-   * @returns Organization statistics
-   */
-  adminGetStats: async (
-    id: string,
+  removeMember(
+    organizationId: string,
+    memberId: string,
     options?: RequestOptions
-  ): Promise<OrganizationStats> => {
-    return apiClient.get<OrganizationStats>(
-      `${BASE_PATH}/admin/${encodeURIComponent(id)}/stats`,
+  ): Promise<void> {
+    return apiClient.delete<void>(
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/members/${encodeURIComponent(memberId)}`,
+      options
+    );
+  },
+
+  listPayments(
+    organizationId: string,
+    params?: ListParams,
+    options?: RequestOptions
+  ): Promise<StripePaymentList> {
+    return apiClient.get<StripePaymentList>(
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/payments${toListQuery(params)}`,
+      options
+    );
+  },
+
+  getPayment(
+    organizationId: string,
+    paymentId: string,
+    options?: RequestOptions
+  ): Promise<StripePayment> {
+    return apiClient.get<StripePayment>(
+      `${BASE_PATH}/${encodeURIComponent(organizationId)}/payments/${encodeURIComponent(paymentId)}`,
       options
     );
   },

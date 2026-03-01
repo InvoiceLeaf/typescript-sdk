@@ -35,8 +35,8 @@ export const create = (apiClient: ApiClient) => ({
     spaceId: string,
     params?: InvoiceSeriesListParams,
     options?: RequestOptions
-  ): Promise<InvoiceSeriesList> {
-    return apiClient.get<InvoiceSeriesList>(spacePath(spaceId), {
+  ): Promise<InvoiceSeries[]> {
+    return apiClient.get<InvoiceSeries[]>(spacePath(spaceId), {
       ...options,
       params: params as Record<string, string | number | boolean>,
     });

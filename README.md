@@ -1,6 +1,7 @@
 # InvoiceLeaf TypeScript SDK
 
-TypeScript SDK for the public InvoiceLeaf API endpoints defined in `/backend`.
+TypeScript SDK for the InvoiceLeaf public REST API defined in
+`backend/api/src/main/resources/public/openapi.json`.
 
 ## Installation
 
@@ -27,48 +28,43 @@ const spaces = await client.spaces.list();
 ```ts
 import { InvoiceLeafClient } from '@invoiceleaf/typescript-sdk';
 
-// Bearer token
 const bearerClient = new InvoiceLeafClient({
   accessToken: 'your-jwt-token',
 });
 
-// API key
 const apiKeyClient = new InvoiceLeafClient({
   apiKey: 'your-api-key',
 });
 ```
 
-## Available Resource Clients
+## Supported Services (OpenAPI-aligned)
 
 - `accounting`
-- `apiKeys`
 - `barcodes`
 - `categories`
-- `channels`
 - `companies`
-- `conversations`
-- `currencies`
-- `dashboard`
-- `devices`
 - `documents`
 - `exports`
-- `integrations`
-- `integrationInstallations`
-- `integrationOAuth`
 - `invoiceSeries`
-- `invoiceTemplates`
-- `oauth`
 - `organizations`
 - `paymentMethods`
-- `plaid`
 - `profiles`
 - `reminders`
-- `setup`
 - `spaces`
 - `spaceMembers`
 - `statistics`
 - `tags`
-- `telegramAuth`
-- `uiPlans`
-- `usernames`
-- `whatsApp`
+
+## Model Source of Truth
+
+All exported models are aliases of generated OpenAPI schemas from:
+- [`src/types/openapi.ts`](./src/types/openapi.ts)
+- [`src/types/api/index.ts`](./src/types/api/index.ts)
+
+This keeps SDK model fields synchronized with backend API definitions.
+
+## Regenerating OpenAPI Types
+
+```bash
+npm run generate:openapi
+```

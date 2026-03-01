@@ -60,8 +60,8 @@ export const create = (apiClient: ApiClient) => ({
     spaceId: string,
     params?: Partial<PaymentListParams>,
     options?: RequestOptions
-  ): Promise<PaymentList> {
-    return apiClient.get<PaymentList>(spacePath(spaceId, 'payments'), {
+  ): Promise<Payment[]> {
+    return apiClient.get<Payment[]>(spacePath(spaceId, 'payments'), {
       ...options,
       params: params as Record<string, string | number | boolean>,
     });
