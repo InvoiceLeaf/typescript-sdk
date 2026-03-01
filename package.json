@@ -1,7 +1,7 @@
 {
   "name": "@invoiceleaf/typescript-sdk",
   "version": "0.1.0",
-  "description": "Official TypeScript SDK for the InvoiceLeaf API",
+  "description": "Official TypeScript SDK for the InvoiceLeaf public API",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -23,9 +23,14 @@
   },
   "keywords": [
     "invoiceleaf",
-    "api",
+    "typescript",
     "sdk",
-    "typescript"
+    "api-client",
+    "openapi",
+    "rest-api",
+    "invoicing",
+    "accounting",
+    "finance"
   ],
   "license": "Apache-2.0",
   "engines": {
