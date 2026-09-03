@@ -4,6 +4,7 @@ export { create as createCategoryService } from './category.service';
 export { create as createCompanyService } from './company.service';
 export { create as createDocumentService } from './document.service';
 export { create as createExportService } from './export.service';
+export { create as createIntegrationService } from './integration.service';
 export { create as createInvoiceSeriesService } from './invoice-series.service';
 export { create as createOrganizationService } from './organization.service';
 export { create as createPaymentMethodService } from './payment-method.service';

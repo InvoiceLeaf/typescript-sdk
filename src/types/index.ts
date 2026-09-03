@@ -1,4 +1,5 @@
 export * from './api';
+export * from './integration';
 export type { components, operations, paths } from './openapi';
 
 export interface ApiResponse<T = unknown> {

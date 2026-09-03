@@ -12,6 +12,7 @@ import {
   createCompanyService,
   createDocumentService,
   createExportService,
+  createIntegrationService,
   createInvoiceSeriesService,
   createOrganizationService,
   createPaymentMethodService,
@@ -45,6 +46,7 @@ export class InvoiceLeafClient {
   public readonly companies: ReturnType<typeof createCompanyService>;
   public readonly documents: ReturnType<typeof createDocumentService>;
   public readonly exports: ReturnType<typeof createExportService>;
+  public readonly integrations: ReturnType<typeof createIntegrationService>;
   public readonly invoiceSeries: ReturnType<typeof createInvoiceSeriesService>;
   public readonly organizations: ReturnType<typeof createOrganizationService>;
   public readonly paymentMethods: ReturnType<typeof createPaymentMethodService>;
@@ -73,6 +75,7 @@ export class InvoiceLeafClient {
     this.companies = createCompanyService(this.apiClient);
     this.documents = createDocumentService(this.apiClient);
     this.exports = createExportService(this.apiClient);
+    this.integrations = createIntegrationService(this.apiClient);
     this.invoiceSeries = createInvoiceSeriesService(this.apiClient);
     this.organizations = createOrganizationService(this.apiClient);
     this.paymentMethods = createPaymentMethodService(this.apiClient);
