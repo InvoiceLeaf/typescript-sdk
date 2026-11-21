@@ -11,6 +11,7 @@ import {
   SpaceMemberCreateDto,
   SpaceMemberList,
   SpaceMemberListParams,
+  SpaceMemberListQuery,
   SpaceMemberUpdateDto,
 } from '../types/api';
 
@@ -33,7 +34,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   list(
     spaceId: string,
-    params?: SpaceMemberListParams,
+    params?: SpaceMemberListQuery,
     options?: RequestOptions
   ): Promise<SpaceMemberList> {
     return apiClient.get<SpaceMemberList>(spacePath(spaceId), {

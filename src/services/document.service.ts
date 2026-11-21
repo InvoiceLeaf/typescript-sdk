@@ -8,11 +8,13 @@ import type { RequestOptions, UploadOptions } from '../config';
 import type {
   BulkUploadResponse,
   Document,
+  DocumentCreateDto,
   DocumentList,
   DocumentListParams,
   DocumentUpdateDto,
   DocumentUploadResponse,
   FileResponse,
+  ListQuery,
 } from '../types/api';
 
 function spacePath(spaceId: string, ...segments: string[]): string {
@@ -25,7 +27,7 @@ function spacePath(spaceId: string, ...segments: string[]): string {
 export const create = (apiClient: ApiClient) => ({
   list(
     spaceId: string,
-    params?: DocumentListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Document[]> {
     return apiClient.get<Document[]>(spacePath(spaceId), {
@@ -63,6 +65,17 @@ export const create = (apiClient: ApiClient) => ({
     }
 
     return apiClient.uploadFormData<Document>(spacePath(spaceId), formData, options);
+  },
+
+  /**
+   * Creates a document from JSON data without a file attachment.
+   */
+  createJson(
+    spaceId: string,
+    data: DocumentCreateDto,
+    options?: RequestOptions
+  ): Promise<Document> {
+    return apiClient.post<Document>(spacePath(spaceId), data, options);
   },
 
   update(

@@ -640,6 +640,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/organizations/{organizationId}/billing/checkout/complete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Complete checkout
+         * @description Called from the checkout success page: verifies the Checkout Session and applies the new subscription immediately instead of waiting for the webhook.
+         */
+        post: operations["completeCheckout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organizationId}/billing/checkout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start checkout
+         * @description Creates a hosted Stripe Checkout Session for the given plan and interval. Redirect the browser to the returned URL. Requires BILLING permission and no existing subscription.
+         */
+        post: operations["createCheckoutSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organizationId}/billing/portal": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Open billing portal
+         * @description Creates a Stripe Customer Portal session for plan changes, cancellation, payment method and invoices. Redirect the browser to the returned URL. Requires BILLING permission.
+         */
+        post: operations["createPortalSession"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/{organizationId}/billing/plans": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get billing plans
+         * @description Lists the available plans with prices (net, VAT added at checkout) and the organization's current plan, status and renewal.
+         */
+        get: operations["getBillingPlans"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{spaceId}/categories": {
         parameters: {
             query?: never;
@@ -838,10 +918,10 @@ export interface paths {
         get: operations["list_2"];
         put?: never;
         /**
-         * Create document
-         * @description Creates a new document in the space with optional file attachment. If a file is provided, it will be processed for data extraction.
+         * Create document (JSON)
+         * @description Creates a new document in the space from JSON data without a file attachment.
          */
-        post: operations["create_2"];
+        post: operations["createJson"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1033,7 +1113,7 @@ export interface paths {
          * Create export
          * @description Creates a new export job. The export is processed asynchronously and the file becomes available for download when ready.
          */
-        post: operations["create_3"];
+        post: operations["create_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1236,6 +1316,158 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/{spaceId}/invoice-templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List invoice templates
+         * @description Lists all invoice templates in the specified space with pagination support.
+         */
+        get: operations["listTemplates"];
+        put?: never;
+        /**
+         * Create invoice template
+         * @description Creates a new invoice template.
+         */
+        post: operations["createTemplate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/invoice-templates/{id}/duplicate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Duplicate invoice template
+         * @description Creates a copy of an existing invoice template.
+         */
+        post: operations["duplicateTemplate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/invoice-templates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get invoice template
+         * @description Retrieves an invoice template by ID.
+         */
+        get: operations["getTemplate"];
+        /**
+         * Update invoice template
+         * @description Updates an existing invoice template.
+         */
+        put: operations["updateTemplate"];
+        post?: never;
+        /**
+         * Remove invoice template
+         * @description Soft-deletes an invoice template.
+         */
+        delete: operations["removeTemplate"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/invoice-templates/{id}/populate/{documentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Populate template with document data
+         * @description Returns the template with placeholder values filled from a specific document.
+         */
+        get: operations["populateTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mfa/recovery-codes/generate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Generate MFA recovery codes
+         * @description Generates 10 one-time recovery codes for the authenticated user. Any previously issued codes are invalidated. Plaintext codes are returned exactly once; the server stores only bcrypt hashes.
+         */
+        post: operations["generateMfaRecoveryCodes"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mfa/recovery-codes/count": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count remaining MFA recovery codes
+         * @description Returns the number of unused recovery codes remaining for the authenticated user.
+         */
+        get: operations["getMfaRecoveryCodeCount"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mfa/recovery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Recover account via MFA recovery code
+         * @description Validates a recovery code. The code is a high-entropy secret that identifies its owner on its own, so no email is required. On success, marks the code used and returns a Firebase custom token. Clients should call signInWithCustomToken and immediately force re-enrollment of TOTP.
+         */
+        post: operations["mfaRecovery"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/organizations": {
         parameters: {
             query?: never;
@@ -1413,7 +1645,7 @@ export interface paths {
          * Create payment method
          * @description Creates a new payment method in the space (e.g., bank transfer, credit card).
          */
-        post: operations["create_4"];
+        post: operations["create_3"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1462,6 +1694,278 @@ export interface paths {
          * @description Searches for payment methods using advanced filters and pagination.
          */
         post: operations["search_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}/create-payment": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create payment
+         * @description Creates a Payment entity from a bank transaction. Optionally links it to a document and marks the transaction as matched.
+         */
+        post: operations["createPaymentFromBankTransaction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get bank connection
+         * @description Retrieves details of a specific bank connection including status and sync information.
+         */
+        get: operations["getBankConnection"];
+        put?: never;
+        post?: never;
+        /**
+         * Disconnect bank
+         * @description Disconnects a bank account from the space. The access token is revoked with Plaid and the item is marked as deleted. Historical transaction data is preserved.
+         */
+        delete: operations["disconnectBankConnection"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/accounts/{accountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get bank account
+         * @description Retrieves details of a specific bank account including current balance.
+         */
+        get: operations["getBankAccount"];
+        /**
+         * Update bank account
+         * @description Updates bank account settings such as enabling/disabling transaction sync.
+         */
+        put: operations["updateBankAccount"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get transaction
+         * @description Retrieves details of a specific bank transaction including matching information.
+         */
+        get: operations["getBankTransaction"];
+        /**
+         * Update transaction
+         * @description Updates a transaction's status, linked entities, or notes. Use this to manually match a transaction or mark it as ignored.
+         */
+        put: operations["updateBankTransaction"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}/ignore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Ignore transaction
+         * @description Marks a transaction as ignored. Ignored transactions are excluded from reconciliation reports.
+         */
+        post: operations["ignoreBankTransaction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}/link-company": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Link to company
+         * @description Links a bank transaction to a company for categorization. The transaction status does not change.
+         */
+        post: operations["linkBankTransactionToCompany"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}/link-document": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Link to document
+         * @description Links a bank transaction to a document (invoice or bill) for reconciliation.
+         */
+        post: operations["linkBankTransactionToDocument"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List bank accounts
+         * @description Lists all bank accounts across all connected institutions in the space.
+         */
+        get: operations["listBankAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List bank connections
+         * @description Lists all Plaid-connected bank institutions for the space.
+         */
+        get: operations["listBankConnections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List transactions
+         * @description Lists bank transactions with optional filtering by account, date range, status, etc.
+         */
+        get: operations["listBankTransactions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Search transactions
+         * @description Searches bank transactions with advanced filtering and pagination.
+         */
+        post: operations["searchBankTransactions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/items/{itemId}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sync transactions
+         * @description Triggers a manual transaction sync for the specified bank connection. Returns the sync result including counts of added, modified, and removed transactions.
+         */
+        post: operations["syncBankConnection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/plaid/transactions/{transactionId}/unlink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Unlink transaction
+         * @description Removes the document and company links from a transaction and resets its status. Fails while a payment is linked: delete the payment first.
+         */
+        post: operations["unlinkBankTransaction"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1626,7 +2130,7 @@ export interface paths {
          * Create space
          * @description Creates a new space. The authenticated user automatically becomes the space admin.
          */
-        post: operations["create_5"];
+        post: operations["create_4"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1810,7 +2314,7 @@ export interface paths {
          * Create tag
          * @description Creates a new tag in the space for document labeling.
          */
-        post: operations["create_6"];
+        post: operations["create_5"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1859,6 +2363,114 @@ export interface paths {
          * @description Searches for tags using advanced filters and pagination.
          */
         post: operations["search_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/runs/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Approve a filing run
+         * @description Records approval of the reviewed figures and lets the agent file them. The figuresHash must match what was displayed, so an approval cannot be applied to figures that changed in the meantime.
+         */
+        post: operations["approveTaxFilingRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/runs/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel a filing run */
+        post: operations["cancelTaxFilingRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/obligations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List tax obligations */
+        get: operations["listTaxObligations"];
+        put?: never;
+        /** Create tax obligation */
+        post: operations["createTaxObligation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/obligations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tax obligation */
+        get: operations["getTaxObligation"];
+        put?: never;
+        post?: never;
+        /** Delete tax obligation */
+        delete: operations["deleteTaxObligation"];
+        options?: never;
+        head?: never;
+        /** Update tax obligation */
+        patch: operations["updateTaxObligation"];
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tax filing run */
+        get: operations["getTaxFilingRun"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/{spaceId}/tax/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List tax filing runs */
+        get: operations["listTaxFilingRuns"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1996,6 +2608,7 @@ export interface components {
             paymentMethod?: components["schemas"]["PaymentMethodDto"];
             paymentStatus?: string;
             invoiceSeriesId?: string;
+            templateId?: string;
             taxTreatment?: string;
             taxSystem?: string;
             taxCountry?: string;
@@ -2131,10 +2744,10 @@ export interface components {
         };
         SpacePermissionDto: {
             role?: string;
-            member?: boolean;
-            admin?: boolean;
             managerOrAdmin?: boolean;
+            admin?: boolean;
             manager?: boolean;
+            member?: boolean;
         };
         TagDto: {
             id?: string;
@@ -2176,7 +2789,6 @@ export interface components {
             entryCount?: number;
         };
         PaymentCreateDto: {
-            spaceId?: string;
             companyId?: string;
             paymentDate?: string;
             amount?: number;
@@ -2185,6 +2797,8 @@ export interface components {
             reference?: string;
             bankAccount?: string;
             notes?: string;
+            spaceId?: string;
+            direction?: string;
         };
         AccountingPeriodCreateDto: {
             spaceId?: string;
@@ -2217,8 +2831,6 @@ export interface components {
             notes?: string;
         };
         TaxRegistrationCreateDto: {
-            spaceId?: string;
-            companyId?: string;
             taxSystem?: string;
             countryCode?: string;
             region?: string;
@@ -2227,6 +2839,8 @@ export interface components {
             validTo?: string;
             label?: string;
             notes?: string;
+            spaceId?: string;
+            companyId?: string;
         };
         LedgerLineDto: {
             journalEntryId?: string;
@@ -2537,6 +3151,51 @@ export interface components {
             label?: string;
             notes?: string;
         };
+        BillingPlanDto: {
+            key?: string;
+            name?: string;
+            currency?: string;
+            /** Format: int64 */
+            monthlyAmount?: number;
+            /** Format: int64 */
+            yearlyAmount?: number;
+            monthlyPriceId?: string;
+            yearlyPriceId?: string;
+            /** Format: int32 */
+            maxSpaces?: number;
+            /** Format: int32 */
+            maxUsersPerSpace?: number;
+            /** Format: int32 */
+            maxDocuments?: number;
+            contactSales?: boolean;
+        };
+        BillingPlansDto: {
+            plans?: components["schemas"]["BillingPlanDto"][];
+            currentPlan?: string;
+            currentInterval?: string;
+            status?: string;
+            /** Format: date-time */
+            periodEnd?: string;
+            /** Format: date-time */
+            trialEnd?: string;
+            subscriptionActive?: boolean;
+            cancelAtPeriodEnd?: boolean;
+            portalAvailable?: boolean;
+        };
+        CheckoutCompleteDto: {
+            sessionId?: string;
+        };
+        CheckoutSessionDto: {
+            sessionId?: string;
+            url?: string;
+        };
+        CheckoutSessionRequestDto: {
+            plan?: string;
+            interval?: string;
+        };
+        PortalSessionDto: {
+            url?: string;
+        };
         CategoryCreateDto: {
             name?: string;
             /** Format: int32 */
@@ -2638,8 +3297,8 @@ export interface components {
             parameters?: {
                 [key: string]: string;
             };
-            wildcardType?: boolean;
             wildcardSubtype?: boolean;
+            wildcardType?: boolean;
         };
         MessageBodyWorkers: Record<string, never>;
         MultiPart: {
@@ -2690,9 +3349,60 @@ export interface components {
             limit?: number;
             spaceId?: string;
             query?: string;
+            ids?: string[];
             billingAddress?: boolean;
             /** Format: int32 */
             offset?: number;
+        };
+        DocumentCreateDto: {
+            description?: string;
+            categoryId?: string;
+            tagIds?: string[];
+            supplierId?: string;
+            receiverId?: string;
+            invoiceId?: string;
+            invoiceDate?: string;
+            currency?: string;
+            dueDate?: string;
+            invoiceTypeCode?: string;
+            buyerReference?: string;
+            purchaseOrderReference?: string;
+            paymentTerms?: string;
+            deliveryDate?: string;
+            invoicePeriodStart?: string;
+            invoicePeriodEnd?: string;
+            precedingInvoiceReference?: string;
+            netAmount?: number;
+            taxAmount?: number;
+            subtotalAmount?: number;
+            totalAmount?: number;
+            discount?: number;
+            tip?: number;
+            chargesAmount?: number;
+            prepaidAmount?: number;
+            amountDue?: number;
+            roundingAmount?: number;
+            economicEffect?: string;
+            legalKind?: string;
+            supplyType?: string;
+            documentStatus?: string;
+            accountingType?: string;
+            referencedDocumentId?: string;
+            processed?: boolean;
+            approved?: boolean;
+            displayName?: string;
+            paymentDate?: string;
+            paymentMethodId?: string;
+            paymentStatus?: string;
+            invoiceSeriesId?: string;
+            templateId?: string;
+            lineItems?: components["schemas"]["DocumentLineItemDto"][];
+            taxItems?: components["schemas"]["DocumentTaxItemDto"][];
+            barcodes?: components["schemas"]["DocumentBarcodeDto"][];
+            spaceId?: string;
+            fileName?: string;
+            fileSource?: string;
+            uploadSource?: string;
         };
         CurrencyTotals: {
             currency?: string;
@@ -2761,8 +3471,8 @@ export interface components {
             compareStartDate?: string;
             compareEndDate?: string;
             baseCurrency?: string;
-            convertedMode?: boolean;
             comparisonEnabled?: boolean;
+            convertedMode?: boolean;
             /** Format: int32 */
             offset?: number;
         };
@@ -2802,15 +3512,16 @@ export interface components {
             referencedDocumentId?: string;
             processed?: boolean;
             approved?: boolean;
-            deleted?: boolean;
-            lineItems?: components["schemas"]["DocumentLineItemDto"][];
-            taxItems?: components["schemas"]["DocumentTaxItemDto"][];
-            barcodes?: components["schemas"]["DocumentBarcodeDto"][];
             displayName?: string;
             paymentDate?: string;
             paymentMethodId?: string;
             paymentStatus?: string;
             invoiceSeriesId?: string;
+            templateId?: string;
+            lineItems?: components["schemas"]["DocumentLineItemDto"][];
+            taxItems?: components["schemas"]["DocumentTaxItemDto"][];
+            barcodes?: components["schemas"]["DocumentBarcodeDto"][];
+            deleted?: boolean;
             duplicateOfId?: string;
         };
         DocumentUploadResponseDto: {
@@ -2877,6 +3588,11 @@ export interface components {
             tagIds?: string[];
             userIds?: string[];
             documentIds?: string[];
+            integrationInstallationId?: string;
+            integrationExportId?: string;
+            parameters?: {
+                [key: string]: Record<string, never>;
+            };
         };
         ExportList: {
             items?: components["schemas"]["ExportDto"][];
@@ -2968,12 +3684,70 @@ export interface components {
             /** Format: int32 */
             setCounterTo?: number;
         };
+        InvoiceTemplateDto: {
+            id?: string;
+            userId?: string;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+            deleted?: boolean;
+            name?: string;
+            description?: string;
+            schema?: string;
+            basePdf?: string;
+            sampleData?: string;
+            logoSource?: string;
+            logoUrl?: string;
+            options?: string;
+            space?: components["schemas"]["SpaceDto"];
+            isDefault?: boolean;
+        };
+        InvoiceTemplateCreateDto: {
+            name?: string;
+            description?: string;
+            schema?: string;
+            basePdf?: string;
+            sampleData?: string;
+            options?: string;
+            spaceId?: string;
+            isDefault?: boolean;
+        };
+        InvoiceTemplatePopulatedDto: {
+            template?: components["schemas"]["InvoiceTemplateDto"];
+            inputs?: string;
+        };
+        InvoiceTemplateUpdateDto: {
+            name?: string;
+            description?: string;
+            schema?: string;
+            basePdf?: string;
+            sampleData?: string;
+            options?: string;
+            isDefault?: boolean;
+        };
+        MfaRecoveryCodesResponse: {
+            codes?: string[];
+        };
+        MfaRecoveryCountResponse: {
+            /** Format: int32 */
+            count?: number;
+        };
+        MfaRecoveryResponse: {
+            customToken?: string;
+        };
+        MfaRecoveryRequest: {
+            code?: string;
+        };
         OrganizationDto: {
             id?: string;
             name?: string;
             logoUrl?: string;
             color?: string;
             segment?: string;
+            workType?: string;
+            teamSize?: string;
+            industry?: string;
             billingEmail?: string;
             billingName?: string;
             billingAddress?: string;
@@ -3091,14 +3865,15 @@ export interface components {
             activated?: boolean;
             userId?: string;
             defaultSpaceId?: string;
+            notificationPreferences?: string;
             /** Format: int64 */
             lastUpdate?: number;
             needsSetup?: boolean;
             displayName?: string;
             valid?: boolean;
-            validProfile?: boolean;
             validAndActivated?: boolean;
             admin?: boolean;
+            validProfile?: boolean;
             initials?: string;
         };
         OrganizationMemberCreateDto: {
@@ -3124,12 +3899,12 @@ export interface components {
         };
         OrganizationUpdateDto: {
             name?: string;
-            color?: string;
             billingEmail?: string;
             billingName?: string;
             billingAddress?: string;
             taxId?: string;
             country?: string;
+            color?: string;
         };
         PaymentMethodCreateDto: {
             spaceId?: string;
@@ -3163,6 +3938,173 @@ export interface components {
             kind?: number;
             archived?: boolean;
             deleted?: boolean;
+        };
+        CreatePaymentFromTransactionDto: {
+            companyId?: string;
+            paymentMethodId?: string;
+            documentId?: string;
+            notes?: string;
+        };
+        PlaidAccountDto: {
+            id?: string;
+            userId?: string;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+            deleted?: boolean;
+            plaidItemId?: string;
+            spaceId?: string;
+            name?: string;
+            officialName?: string;
+            mask?: string;
+            type?: string;
+            subtype?: string;
+            currencyCode?: string;
+            balanceAvailable?: number;
+            balanceCurrent?: number;
+            balanceLimit?: number;
+            /** Format: int64 */
+            balanceLastUpdatedAt?: number;
+            syncEnabled?: boolean;
+            linkedPaymentMethodId?: string;
+            displayName?: string;
+            institutionName?: string;
+        };
+        PlaidItemDto: {
+            id?: string;
+            userId?: string;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+            deleted?: boolean;
+            spaceId?: string;
+            institutionId?: string;
+            institutionName?: string;
+            institutionLogo?: string;
+            status?: string;
+            initialSyncComplete?: boolean;
+            historicalSyncComplete?: boolean;
+            /** Format: int64 */
+            lastSyncAt?: number;
+            errorCode?: string;
+            errorMessage?: string;
+            /** Format: int64 */
+            consentExpiresAt?: number;
+            accounts?: components["schemas"]["PlaidAccountDto"][];
+            /** Format: int32 */
+            accountCount?: number;
+        };
+        BankTransactionDto: {
+            id?: string;
+            userId?: string;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+            deleted?: boolean;
+            spaceId?: string;
+            plaidAccountId?: string;
+            transactionDate?: string;
+            authorizedDate?: string;
+            amount?: number;
+            currencyCode?: string;
+            name?: string;
+            merchantName?: string;
+            originalDescription?: string;
+            pending?: boolean;
+            categories?: string[];
+            personalFinanceCategory?: string;
+            paymentChannel?: string;
+            locationCity?: string;
+            locationRegion?: string;
+            locationCountry?: string;
+            status?: string;
+            linkedPaymentId?: string;
+            linkedDocumentId?: string;
+            linkedCompanyId?: string;
+            matchType?: string;
+            /** Format: int32 */
+            matchConfidence?: number;
+            notes?: string;
+            account?: components["schemas"]["PlaidAccountDto"];
+            linkedCompany?: components["schemas"]["CompanyDto"];
+        };
+        PlaidAccountList: {
+            items?: components["schemas"]["PlaidAccountDto"][];
+            params?: components["schemas"]["ListParams"];
+        };
+        PlaidItemList: {
+            items?: components["schemas"]["PlaidItemDto"][];
+            params?: components["schemas"]["ListParams"];
+        };
+        BankTransactionList: {
+            items?: components["schemas"]["BankTransactionDto"][];
+            params?: components["schemas"]["BankTransactionListParams"];
+            /** Format: int64 */
+            totalCount?: number;
+            /** Format: int64 */
+            unmatchedCount?: number;
+            /** Format: int64 */
+            matchedCount?: number;
+            /** Format: int64 */
+            ignoredCount?: number;
+        };
+        BankTransactionListParams: {
+            search?: string;
+            sort?: string;
+            order?: string;
+            /** Format: int32 */
+            count?: number;
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            limit?: number;
+            spaceId?: string;
+            plaidAccountId?: string;
+            status?: string;
+            startDate?: string;
+            endDate?: string;
+            searchTerm?: string;
+            /** Format: int32 */
+            offset?: number;
+        };
+        /** @description Result of a transaction sync operation */
+        PlaidSyncResultDto: {
+            /**
+             * Format: int32
+             * @description Number of new transactions added
+             */
+            addedCount?: number;
+            /**
+             * Format: int32
+             * @description Number of existing transactions modified
+             */
+            modifiedCount?: number;
+            /**
+             * Format: int32
+             * @description Number of transactions removed
+             */
+            removedCount?: number;
+            /** @description Whether more transactions are available for sync */
+            hasMore?: boolean;
+            /** @description Error message if sync failed */
+            error?: string;
+            /** Format: int32 */
+            totalProcessed?: number;
+            success?: boolean;
+        };
+        PlaidAccountUpdateDto: {
+            syncEnabled?: boolean;
+            linkedPaymentMethodId?: string;
+        };
+        BankTransactionUpdateDto: {
+            status?: string;
+            linkedPaymentId?: string;
+            linkedDocumentId?: string;
+            linkedCompanyId?: string;
+            notes?: string;
         };
         ReminderDto: {
             id?: string;
@@ -3229,8 +4171,6 @@ export interface components {
             count?: number;
         };
         ReminderUpdateDto: {
-            /** Format: int32 */
-            version?: number;
             title?: string;
             promptText?: string;
             deliveryTextTemplate?: string;
@@ -3240,10 +4180,11 @@ export interface components {
             timeZone?: string;
             rrule?: string;
             aiMode?: string;
+            /** Format: int32 */
+            version?: number;
             status?: string;
         };
         SpaceCreateDto: {
-            organizationId?: string;
             name?: string;
             description?: string;
             image?: string;
@@ -3260,6 +4201,7 @@ export interface components {
             completionRateTotalAmount?: boolean;
             completionRateTaxAmount?: boolean;
             completionRateDueDate?: boolean;
+            organizationId?: string;
         };
         MemberList: {
             items?: components["schemas"]["Member"][];
@@ -3308,13 +4250,13 @@ export interface components {
             params?: components["schemas"]["ListParams"];
         };
         SpaceMemberCreateDto: {
-            email?: string;
             firstname?: string;
             lastname?: string;
             uploadKey?: string;
             defaultSupplierId?: string;
             defaultReceiverId?: string;
             permission?: components["schemas"]["SpacePermissionDto"];
+            email?: string;
         };
         SpaceListParams: {
             search?: string;
@@ -3455,6 +4397,111 @@ export interface components {
             /** Format: int32 */
             color?: number;
             deleted?: boolean;
+        };
+        TaxFilingRunDto: {
+            id?: string;
+            obligationId?: string;
+            spaceId?: string;
+            formType?: string;
+            jurisdiction?: string;
+            period?: string;
+            /** Format: int64 */
+            periodStart?: number;
+            /** Format: int64 */
+            periodEnd?: number;
+            /** Format: int64 */
+            dueAt?: number;
+            state?: string;
+            figuresJson?: string;
+            figuresHash?: string;
+            blockersJson?: string;
+            /** Format: int32 */
+            blockerCount?: number;
+            approvedByUserId?: string;
+            /** Format: int64 */
+            approvedAt?: number;
+            approvalChannel?: string;
+            taxFilingId?: string;
+            transferTicket?: string;
+            receiptFileSource?: string;
+            /** Format: int32 */
+            attemptCount?: number;
+            lastError?: string;
+            /** Format: int64 */
+            notifiedAt?: number;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+        };
+        TaxObligationDto: {
+            id?: string;
+            spaceId?: string;
+            userId?: string;
+            installationId?: string;
+            jurisdiction?: string;
+            formType?: string;
+            frequency?: string;
+            timeZone?: string;
+            firstPeriod?: string;
+            autonomy?: string;
+            /** Format: int32 */
+            settleDays?: number;
+            dauerfristverlaengerung?: boolean;
+            /** Format: int64 */
+            nextRunAt?: number;
+            status?: string;
+            /** Format: int64 */
+            autoFileConsentAt?: number;
+            /** Format: int32 */
+            version?: number;
+            /** Format: int64 */
+            lastUpdate?: number;
+            /** Format: int64 */
+            created?: number;
+        };
+        TaxObligationCreateDto: {
+            frequency?: string;
+            timeZone?: string;
+            autonomy?: string;
+            /** Format: int32 */
+            settleDays?: number;
+            dauerfristverlaengerung?: boolean;
+            installationId?: string;
+            jurisdiction?: string;
+            formType?: string;
+            firstPeriod?: string;
+            autoFileConsentText?: string;
+        };
+        TaxObligationList: {
+            items?: components["schemas"]["TaxObligationDto"][];
+        };
+        TaxFilingRunList: {
+            items?: components["schemas"]["TaxFilingRunDto"][];
+            params?: components["schemas"]["TaxFilingRunListParams"];
+        };
+        TaxFilingRunListParams: {
+            spaceId?: string;
+            state?: string;
+            obligationId?: string;
+            /** Format: int32 */
+            limit?: number;
+            /** Format: int32 */
+            offset?: number;
+            /** Format: int32 */
+            count?: number;
+        };
+        TaxObligationUpdateDto: {
+            frequency?: string;
+            timeZone?: string;
+            autonomy?: string;
+            /** Format: int32 */
+            settleDays?: number;
+            dauerfristverlaengerung?: boolean;
+            status?: string;
+            autoFileConsentText?: string;
+            /** Format: int32 */
+            version?: number;
         };
     };
     responses: never;
@@ -5450,6 +6497,191 @@ export interface operations {
             };
         };
     };
+    completeCheckout: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Organization ID */
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Checkout session reference */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutCompleteDto"];
+                "application/xml": components["schemas"]["CheckoutCompleteDto"];
+            };
+        };
+        responses: {
+            /** @description Plans and updated subscription position */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingPlansDto"];
+                    "application/xml": components["schemas"]["BillingPlansDto"];
+                };
+            };
+            /** @description Session missing, incomplete, or not for this organization */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient permission (requires BILLING) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    createCheckoutSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Organization ID */
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Plan and billing interval */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CheckoutSessionRequestDto"];
+                "application/xml": components["schemas"]["CheckoutSessionRequestDto"];
+            };
+        };
+        responses: {
+            /** @description Checkout session */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckoutSessionDto"];
+                    "application/xml": components["schemas"]["CheckoutSessionDto"];
+                };
+            };
+            /** @description Unknown plan or subscription already exists */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient permission (requires BILLING) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    createPortalSession: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Organization ID */
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Portal session */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PortalSessionDto"];
+                    "application/xml": components["schemas"]["PortalSessionDto"];
+                };
+            };
+            /** @description Organization has no billing account yet */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Insufficient permission (requires BILLING) */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getBillingPlans: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Organization ID */
+                organizationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Plans and subscription position */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingPlansDto"];
+                    "application/xml": components["schemas"]["BillingPlansDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a member of this organization */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list: {
         parameters: {
             query?: {
@@ -6192,7 +7424,7 @@ export interface operations {
             };
         };
     };
-    create_2: {
+    createJson: {
         parameters: {
             query?: never;
             header?: never;
@@ -6202,12 +7434,10 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: {
+        /** @description Document data */
+        requestBody: {
             content: {
-                "multipart/form-data": {
-                    document?: components["schemas"]["FormDataBodyPart"];
-                    file?: components["schemas"]["FormDataContentDisposition"];
-                };
+                "application/json": components["schemas"]["DocumentCreateDto"];
             };
         };
         responses: {
@@ -6786,7 +8016,7 @@ export interface operations {
             };
         };
     };
-    create_3: {
+    create_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -7464,6 +8694,425 @@ export interface operations {
             };
         };
     };
+    listTemplates: {
+        parameters: {
+            query?: {
+                /** @description Field to sort by */
+                sort?: string;
+                /** @description Sort order */
+                order?: string;
+                /** @description Page number */
+                page?: number;
+                /** @description Items per page */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of templates */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplateDto"][];
+                    "application/xml": components["schemas"]["InvoiceTemplateDto"][];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    createTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["InvoiceTemplateCreateDto"];
+                "application/xml": components["schemas"]["InvoiceTemplateCreateDto"];
+            };
+        };
+        responses: {
+            /** @description Created template */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplateDto"];
+                    "application/xml": components["schemas"]["InvoiceTemplateDto"];
+                };
+            };
+            /** @description Invalid data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    duplicateTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Template ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Duplicated template */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplateDto"];
+                    "application/xml": components["schemas"]["InvoiceTemplateDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Template ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Template details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplateDto"];
+                    "application/xml": components["schemas"]["InvoiceTemplateDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Template ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["InvoiceTemplateUpdateDto"];
+                "application/xml": components["schemas"]["InvoiceTemplateUpdateDto"];
+            };
+        };
+        responses: {
+            /** @description Updated template */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplateDto"];
+                    "application/xml": components["schemas"]["InvoiceTemplateDto"];
+                };
+            };
+            /** @description Invalid data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    removeTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Template ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Template removed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invalid data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    populateTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Template ID */
+                id: string;
+                /** @description Document ID */
+                documentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Populated template data */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceTemplatePopulatedDto"];
+                    "application/xml": components["schemas"]["InvoiceTemplatePopulatedDto"];
+                };
+            };
+            /** @description Invalid data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    generateMfaRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recovery codes generated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaRecoveryCodesResponse"];
+                    "application/xml": components["schemas"]["MfaRecoveryCodesResponse"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Internal server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getMfaRecoveryCodeCount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Remaining recovery code count */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaRecoveryCountResponse"];
+                    "application/xml": components["schemas"]["MfaRecoveryCountResponse"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    mfaRecovery: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Recovery payload containing the code */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MfaRecoveryRequest"];
+                "application/xml": components["schemas"]["MfaRecoveryRequest"];
+            };
+        };
+        responses: {
+            /** @description Recovery successful */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaRecoveryResponse"];
+                    "application/xml": components["schemas"]["MfaRecoveryResponse"];
+                };
+            };
+            /** @description Invalid recovery code */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Internal server error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listOrganizations: {
         parameters: {
             query?: {
@@ -8131,7 +9780,7 @@ export interface operations {
             };
         };
     };
-    create_4: {
+    create_3: {
         parameters: {
             query?: never;
             header?: never;
@@ -8370,6 +10019,824 @@ export interface operations {
             };
             /** @description Forbidden - insufficient space permission */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    createPaymentFromBankTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Payment creation data */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePaymentFromTransactionDto"];
+                "application/xml": components["schemas"]["CreatePaymentFromTransactionDto"];
+            };
+        };
+        responses: {
+            /** @description Payment created */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentDto"];
+                    "application/xml": components["schemas"]["PaymentDto"];
+                };
+            };
+            /** @description Invalid payment data or transaction already matched */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires ADMIN permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getBankConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description PlaidItem ID */
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bank connection details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidItemDto"];
+                    "application/xml": components["schemas"]["PlaidItemDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bank connection not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    disconnectBankConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description PlaidItem ID */
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bank disconnected */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires ADMIN permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bank connection not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getBankAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description PlaidAccount ID */
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bank account details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidAccountDto"];
+                    "application/xml": components["schemas"]["PlaidAccountDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bank account not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateBankAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description PlaidAccount ID */
+                accountId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Updated account data */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlaidAccountUpdateDto"];
+                "application/xml": components["schemas"]["PlaidAccountUpdateDto"];
+            };
+        };
+        responses: {
+            /** @description Account updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidAccountDto"];
+                    "application/xml": components["schemas"]["PlaidAccountDto"];
+                };
+            };
+            /** @description Invalid account data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires ADMIN permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bank account not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getBankTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Transaction details */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateBankTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Updated transaction data */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankTransactionUpdateDto"];
+                "application/xml": components["schemas"]["BankTransactionUpdateDto"];
+            };
+        };
+        responses: {
+            /** @description Transaction updated */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Invalid update data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires MANAGER permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    ignoreBankTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Transaction ignored */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires MANAGER permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    linkBankTransactionToCompany: {
+        parameters: {
+            query: {
+                /** @description Company ID to link */
+                companyId: string;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Transaction linked */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Invalid company ID */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires MANAGER permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction or company not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    linkBankTransactionToDocument: {
+        parameters: {
+            query: {
+                /** @description Document ID to link */
+                documentId: string;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Transaction linked */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Invalid document ID */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires MANAGER permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction or document not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listBankAccounts: {
+        parameters: {
+            query?: {
+                /** @description Filter by PlaidItem ID */
+                itemId?: string;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of bank accounts */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidAccountList"];
+                    "application/xml": components["schemas"]["PlaidAccountList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listBankConnections: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of bank connections */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidItemList"];
+                    "application/xml": components["schemas"]["PlaidItemList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listBankTransactions: {
+        parameters: {
+            query?: {
+                /** @description Filter by PlaidAccount ID */
+                accountId?: string;
+                /** @description Filter by PlaidAccount ID (same name as in the search body) */
+                plaidAccountId?: string;
+                /** @description Search in name, merchant and description */
+                searchTerm?: string;
+                /** @description Filter by status (PENDING, POSTED, MATCHED, IGNORED) */
+                status?: string;
+                /** @description Start date (YYYY-MM-DD) */
+                startDate?: string;
+                /** @description End date (YYYY-MM-DD) */
+                endDate?: string;
+                /**
+                 * @description Field to sort by
+                 * @example transactionDate
+                 */
+                sort?: string;
+                /** @description Sort order */
+                order?: "asc" | "desc";
+                /**
+                 * @description Page number (1-based)
+                 * @example 1
+                 */
+                page?: number;
+                /**
+                 * @description Items per page
+                 * @example 50
+                 */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of transactions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionList"];
+                    "application/xml": components["schemas"]["BankTransactionList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    searchBankTransactions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        /** @description Search and filter parameters */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BankTransactionListParams"];
+                "application/xml": components["schemas"]["BankTransactionListParams"];
+            };
+        };
+        responses: {
+            /** @description Search results */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionList"];
+                    "application/xml": components["schemas"]["BankTransactionList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    syncBankConnection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description PlaidItem ID */
+                itemId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sync completed */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlaidSyncResultDto"];
+                    "application/xml": components["schemas"]["PlaidSyncResultDto"];
+                };
+            };
+            /** @description Sync failed - check bank connection status */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires ADMIN permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Bank connection not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    unlinkBankTransaction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description BankTransaction ID */
+                transactionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Transaction unlinked */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BankTransactionDto"];
+                    "application/xml": components["schemas"]["BankTransactionDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - requires MANAGER permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Transaction not found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8816,7 +11283,7 @@ export interface operations {
             };
         };
     };
-    create_5: {
+    create_4: {
         parameters: {
             query?: never;
             header?: never;
@@ -9465,7 +11932,7 @@ export interface operations {
             };
         };
     };
-    create_6: {
+    create_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -9708,6 +12175,278 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    approveTaxFilingRun: {
+        parameters: {
+            query?: {
+                /** @description Hash of the figures the approver was shown */
+                figuresHash?: string;
+            };
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Approved run */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxFilingRunDto"];
+                    "application/xml": components["schemas"]["TaxFilingRunDto"];
+                };
+            };
+            /** @description Not awaiting approval, or figures changed */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                    "application/xml": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    cancelTaxFilingRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Cancelled run */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxFilingRunDto"];
+                    "application/xml": components["schemas"]["TaxFilingRunDto"];
+                };
+            };
+        };
+    };
+    listTaxObligations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tax obligation list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxObligationList"];
+                    "application/xml": components["schemas"]["TaxObligationList"];
+                };
+            };
+        };
+    };
+    createTaxObligation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TaxObligationCreateDto"];
+                "application/xml": components["schemas"]["TaxObligationCreateDto"];
+            };
+        };
+        responses: {
+            /** @description Created obligation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxObligationDto"];
+                    "application/xml": components["schemas"]["TaxObligationDto"];
+                };
+            };
+            /** @description Plan upgrade required */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                    "application/xml": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getTaxObligation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Tax obligation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxObligationDto"];
+                    "application/xml": components["schemas"]["TaxObligationDto"];
+                };
+            };
+        };
+    };
+    deleteTaxObligation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    updateTaxObligation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["TaxObligationUpdateDto"];
+                "application/xml": components["schemas"]["TaxObligationUpdateDto"];
+            };
+        };
+        responses: {
+            /** @description Updated obligation */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxObligationDto"];
+                    "application/xml": components["schemas"]["TaxObligationDto"];
+                };
+            };
+            /** @description Plan upgrade required */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                    "application/xml": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getTaxFilingRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Filing run */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxFilingRunDto"];
+                    "application/xml": components["schemas"]["TaxFilingRunDto"];
+                };
+            };
+        };
+    };
+    listTaxFilingRuns: {
+        parameters: {
+            query?: {
+                state?: string;
+                obligationId?: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Filing run list */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TaxFilingRunList"];
+                    "application/xml": components["schemas"]["TaxFilingRunList"];
+                };
             };
         };
     };

@@ -10,6 +10,7 @@ import {
   SpaceCreateDto,
   SpaceList,
   SpaceListParams,
+  SpaceListQuery,
   SpaceUpdateDto,
 } from '../types/api';
 
@@ -22,7 +23,7 @@ export const create = (apiClient: ApiClient) => ({
   /**
    * List all spaces for the current user
    */
-  list(params?: SpaceListParams, options?: RequestOptions): Promise<SpaceList> {
+  list(params?: SpaceListQuery, options?: RequestOptions): Promise<SpaceList> {
     return apiClient.get<SpaceList>(BASE_PATH, {
       ...options,
       params: params as Record<string, string | number | boolean>,

@@ -9,6 +9,7 @@ import type {
   CategoryCreateDto,
   CategoryList,
   CategoryListParams,
+  ListQuery,
   CategoryUpdateDto,
 } from '../types/api';
 
@@ -22,7 +23,7 @@ function spacePath(spaceId: string, ...segments: string[]): string {
 export const create = (apiClient: ApiClient) => ({
   list(
     spaceId: string,
-    params?: CategoryListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Category[]> {
     return apiClient.get<Category[]>(spacePath(spaceId), {

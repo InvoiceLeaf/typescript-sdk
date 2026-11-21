@@ -11,6 +11,7 @@ import type {
   InvoiceSeriesUpdateDto,
   InvoiceSeriesList,
   InvoiceSeriesListParams,
+  InvoiceSeriesListQuery,
   InvoiceNumberPreview,
 } from '../types/api';
 
@@ -33,7 +34,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   list(
     spaceId: string,
-    params?: InvoiceSeriesListParams,
+    params?: InvoiceSeriesListQuery,
     options?: RequestOptions
   ): Promise<InvoiceSeries[]> {
     return apiClient.get<InvoiceSeries[]>(spacePath(spaceId), {

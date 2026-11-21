@@ -10,6 +10,7 @@ import {
   ExportCreateDto,
   ExportList,
   ExportListParams,
+  ListQuery,
 } from '../types/api';
 
 /**
@@ -31,7 +32,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   list(
     spaceId: string,
-    params?: ExportListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Export[]> {
     return apiClient.get<Export[]>(spacePath(spaceId), {

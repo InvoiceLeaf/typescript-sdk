@@ -4,7 +4,14 @@
 
 import type { ApiClient } from '../client';
 import type { RequestOptions } from '../config';
-import type { Tag, TagCreateDto, TagList, TagListParams, TagUpdateDto } from '../types/api';
+import type {
+  ListQuery,
+  Tag,
+  TagCreateDto,
+  TagList,
+  TagListParams,
+  TagUpdateDto,
+} from '../types/api';
 
 function spacePath(spaceId: string, ...segments: string[]): string {
   const base = `spaces/${encodeURIComponent(spaceId)}/tags`;
@@ -16,7 +23,7 @@ function spacePath(spaceId: string, ...segments: string[]): string {
 export const create = (apiClient: ApiClient) => ({
   list(
     spaceId: string,
-    params?: TagListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Tag[]> {
     return apiClient.get<Tag[]>(spacePath(spaceId), {

@@ -6,6 +6,7 @@
 import type { ApiClient } from '../client';
 import { RequestOptions } from '../config';
 import {
+  ListQuery,
   PaymentMethod,
   PaymentMethodCreateDto,
   PaymentMethodList,
@@ -32,7 +33,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   list(
     spaceId: string,
-    params?: PaymentMethodListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<PaymentMethod[]> {
     return apiClient.get<PaymentMethod[]>(spacePath(spaceId), {

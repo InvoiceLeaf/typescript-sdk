@@ -4,7 +4,7 @@
 
 import type { ApiClient } from '../client';
 import type { RequestOptions, UploadOptions } from '../config';
-import type { Company, CompanyList, CompanyListParams } from '../types/api';
+import type { Company, CompanyList, CompanyListParams, ListQuery } from '../types/api';
 
 function spacePath(spaceId: string, ...segments: string[]): string {
   const base = `spaces/${encodeURIComponent(spaceId)}/companies`;
@@ -16,7 +16,7 @@ function spacePath(spaceId: string, ...segments: string[]): string {
 export const create = (apiClient: ApiClient) => ({
   list(
     spaceId: string,
-    params?: CompanyListParams,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Company[]> {
     return apiClient.get<Company[]>(spacePath(spaceId), {

@@ -60,12 +60,16 @@ const tokenClient = new InvoiceLeafClient({
 ## Available Services
 
 - `accounting`
+- `bank`
 - `barcodes`
+- `billing`
 - `categories`
 - `companies`
 - `documents`
 - `exports`
+- `integrations`
 - `invoiceSeries`
+- `invoiceTemplates`
 - `organizations`
 - `paymentMethods`
 - `profiles`
@@ -74,6 +78,51 @@ const tokenClient = new InvoiceLeafClient({
 - `spaceMembers`
 - `statistics`
 - `tags`
+- `tax`
+
+The MFA endpoints are not covered.
+
+## Tax Agent
+
+List the tax obligations of a space and the filing runs that wait for approval:
+
+```ts
+const obligations = await client.tax.listObligations(spaceId);
+
+const runs = await client.tax.listRuns(spaceId, { state: 'AWAITING_APPROVAL' });
+
+for (const run of runs.items ?? []) {
+  console.log(run.id, run.formType, run.period, run.figuresHash);
+}
+
+// Approve the figures you reviewed. The hash binds the approval to them.
+await client.tax.approveRun(spaceId, runId, figuresHash);
+```
+
+## Bank
+
+Read the connected bank accounts and reconcile their transactions. Connecting a new
+bank needs a browser and is done in the web app, not through the SDK.
+
+```ts
+const accounts = await client.bank.listAccounts(spaceId);
+
+const open = await client.bank.listTransactions(spaceId, {
+  status: 'POSTED',
+  startDate: '2026-01-01',
+  endDate: '2026-01-31',
+});
+
+for (const tx of open.items ?? []) {
+  // Positive amount: money left the account. Negative amount: money came in.
+  console.log(tx.transactionDate, tx.amount, tx.currencyCode, tx.merchantName ?? tx.name);
+}
+
+await client.bank.linkTransactionToDocument(spaceId, transactionId, documentId);
+const payment = await client.bank.createPaymentFromTransaction(spaceId, transactionId, {
+  documentId,
+});
+```
 
 ## Error Handling
 

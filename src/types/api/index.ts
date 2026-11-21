@@ -8,8 +8,39 @@ export type OpenApiOperations = operations;
 export type ListParams = components['schemas']['ListParams'];
 export type FileResponse = components['schemas']['FileResponse'];
 
+// Query parameters of GET list operations
+type QueryOf<P extends keyof paths> = NonNullable<
+  NonNullable<paths[P]['get']>['parameters']['query']
+>;
+export type ListQuery = QueryOf<'/v1/spaces/{spaceId}/documents'>;
+
+// Bank
+export type BankConnection = components['schemas']['PlaidItemDto'];
+export type BankConnectionList = components['schemas']['PlaidItemList'];
+export type BankAccount = components['schemas']['PlaidAccountDto'];
+export type BankAccountList = components['schemas']['PlaidAccountList'];
+export type BankAccountListQuery = QueryOf<'/v1/spaces/{spaceId}/plaid/accounts'>;
+export type BankAccountUpdateDto = components['schemas']['PlaidAccountUpdateDto'];
+export type BankSyncResult = components['schemas']['PlaidSyncResultDto'];
+export type BankTransaction = components['schemas']['BankTransactionDto'];
+export type BankTransactionList = components['schemas']['BankTransactionList'];
+export type BankTransactionListParams = components['schemas']['BankTransactionListParams'];
+export type BankTransactionListQuery = QueryOf<'/v1/spaces/{spaceId}/plaid/transactions'>;
+export type BankTransactionUpdateDto = components['schemas']['BankTransactionUpdateDto'];
+export type BankTransactionStatus = 'PENDING' | 'POSTED' | 'MATCHED' | 'IGNORED';
+export type CreatePaymentFromTransactionDto =
+  components['schemas']['CreatePaymentFromTransactionDto'];
+
 // Barcode
 export type DocumentBarcode = components['schemas']['DocumentBarcodeDto'];
+
+// Billing
+export type BillingPlan = components['schemas']['BillingPlanDto'];
+export type BillingPlans = components['schemas']['BillingPlansDto'];
+export type CheckoutSessionRequestDto = components['schemas']['CheckoutSessionRequestDto'];
+export type CheckoutSession = components['schemas']['CheckoutSessionDto'];
+export type CheckoutCompleteDto = components['schemas']['CheckoutCompleteDto'];
+export type PortalSession = components['schemas']['PortalSessionDto'];
 
 // Category
 export type Category = components['schemas']['CategoryDto'];
@@ -25,6 +56,7 @@ export type CompanyListParams = components['schemas']['CompanyListParams'];
 
 // Document
 export type Document = components['schemas']['DocumentDto'];
+export type DocumentCreateDto = components['schemas']['DocumentCreateDto'];
 export type DocumentUpdateDto = components['schemas']['DocumentUpdateDto'];
 export type DocumentList = components['schemas']['DocumentList'];
 export type DocumentListParams = components['schemas']['DocumentListParams'];
@@ -43,7 +75,15 @@ export type InvoiceSeriesCreateDto = components['schemas']['InvoiceSeriesCreateD
 export type InvoiceSeriesUpdateDto = components['schemas']['InvoiceSeriesUpdateDto'];
 export type InvoiceSeriesList = components['schemas']['InvoiceSeriesList'];
 export type InvoiceSeriesListParams = components['schemas']['InvoiceSeriesListParams'];
+export type InvoiceSeriesListQuery = QueryOf<'/v1/spaces/{spaceId}/invoice-series'>;
 export type InvoiceNumberPreview = components['schemas']['InvoiceNumberPreviewDto'];
+
+// Invoice Template
+export type InvoiceTemplate = components['schemas']['InvoiceTemplateDto'];
+export type InvoiceTemplateCreateDto = components['schemas']['InvoiceTemplateCreateDto'];
+export type InvoiceTemplateUpdateDto = components['schemas']['InvoiceTemplateUpdateDto'];
+export type InvoiceTemplatePopulated = components['schemas']['InvoiceTemplatePopulatedDto'];
+export type InvoiceTemplateListQuery = QueryOf<'/v1/spaces/{spaceId}/invoice-templates'>;
 
 // Organization
 export type Organization = components['schemas']['OrganizationDto'];
@@ -73,6 +113,7 @@ export type ReminderCreateDto = components['schemas']['ReminderCreateDto'];
 export type ReminderUpdateDto = components['schemas']['ReminderUpdateDto'];
 export type ReminderList = components['schemas']['ReminderList'];
 export type ReminderListParams = components['schemas']['ReminderListParams'];
+export type ReminderListQuery = QueryOf<'/v1/spaces/{spaceId}/reminders'>;
 
 // Space
 export type Space = components['schemas']['SpaceDto'];
@@ -80,6 +121,7 @@ export type SpaceCreateDto = components['schemas']['SpaceCreateDto'];
 export type SpaceUpdateDto = components['schemas']['SpaceUpdateDto'];
 export type SpaceList = components['schemas']['SpaceList'];
 export type SpaceListParams = components['schemas']['SpaceListParams'];
+export type SpaceListQuery = QueryOf<'/v1/spaces'>;
 
 // Space members
 export type MemberList = components['schemas']['MemberList'];
@@ -88,9 +130,19 @@ export type SpaceMemberCreateDto = components['schemas']['SpaceMemberCreateDto']
 export type SpaceMemberUpdateDto = components['schemas']['SpaceMemberUpdateDto'];
 export type SpaceMemberList = components['schemas']['SpaceMemberList'];
 export type SpaceMemberListParams = components['schemas']['SpaceMemberListParams'];
+export type SpaceMemberListQuery = QueryOf<'/v1/spaces/{spaceId}/members'>;
 
 // Statistics
 export type Statistics = components['schemas']['Statistics'];
+
+// Tax Agent
+export type TaxObligation = components['schemas']['TaxObligationDto'];
+export type TaxObligationCreateDto = components['schemas']['TaxObligationCreateDto'];
+export type TaxObligationUpdateDto = components['schemas']['TaxObligationUpdateDto'];
+export type TaxObligationList = components['schemas']['TaxObligationList'];
+export type TaxFilingRun = components['schemas']['TaxFilingRunDto'];
+export type TaxFilingRunList = components['schemas']['TaxFilingRunList'];
+export type TaxFilingRunListQuery = QueryOf<'/v1/spaces/{spaceId}/tax/runs'>;
 
 // Tags
 export type Tag = components['schemas']['TagDto'];
@@ -112,6 +164,7 @@ export type AccountingPeriod = components['schemas']['AccountingPeriodDto'];
 export type AccountingPeriodCreateDto = components['schemas']['AccountingPeriodCreateDto'];
 export type AccountingPeriodList = components['schemas']['AccountingPeriodList'];
 export type AccountingPeriodListParams = components['schemas']['AccountingPeriodListParams'];
+export type AccountingPeriodListQuery = QueryOf<'/v1/spaces/{spaceId}/accounting/periods'>;
 
 export type JournalEntry = components['schemas']['JournalEntryDto'];
 export type JournalEntryList = components['schemas']['JournalEntryList'];
@@ -123,6 +176,8 @@ export type TaxRegistrationCreateDto = components['schemas']['TaxRegistrationCre
 export type TaxRegistrationUpdateDto = components['schemas']['TaxRegistrationUpdateDto'];
 export type TaxRegistrationList = components['schemas']['TaxRegistrationList'];
 export type TaxRegistrationListParams = components['schemas']['TaxRegistrationListParams'];
+export type TaxRegistrationListQuery =
+  QueryOf<'/v1/spaces/{spaceId}/accounting/companies/{companyId}/tax-registrations'>;
 export type TaxDeterminationResult = components['schemas']['TaxDeterminationResult'];
 
 export type TrialBalanceParams = components['schemas']['TrialBalanceParams'];

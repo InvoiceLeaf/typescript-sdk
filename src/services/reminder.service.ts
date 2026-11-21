@@ -9,7 +9,7 @@ import {
   Reminder,
   ReminderCreateDto,
   ReminderList,
-  ReminderListParams,
+  ReminderListQuery,
   ReminderUpdateDto,
 } from '../types/api';
 
@@ -33,7 +33,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   list(
     spaceId: string,
-    params?: ReminderListParams,
+    params?: ReminderListQuery,
     options?: RequestOptions
   ): Promise<ReminderList> {
     return apiClient.get<ReminderList>(spacePath(spaceId), {

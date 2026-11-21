@@ -6,6 +6,7 @@
 import type { ApiClient } from '../client';
 import { RequestOptions } from '../config';
 import {
+  ListQuery,
   Payment,
   PaymentCreateDto,
   PaymentList,
@@ -16,7 +17,7 @@ import {
   AccountingPeriod,
   AccountingPeriodCreateDto,
   AccountingPeriodList,
-  AccountingPeriodListParams,
+  AccountingPeriodListQuery,
   JournalEntry,
   JournalEntryList,
   JournalEntryListParams,
@@ -26,6 +27,7 @@ import {
   TaxRegistrationUpdateDto,
   TaxRegistrationList,
   TaxRegistrationListParams,
+  TaxRegistrationListQuery,
   TaxDeterminationResult,
   TrialBalanceReport,
   TrialBalanceParams,
@@ -58,7 +60,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   listPayments(
     spaceId: string,
-    params?: Partial<PaymentListParams>,
+    params?: ListQuery,
     options?: RequestOptions
   ): Promise<Payment[]> {
     return apiClient.get<Payment[]>(spacePath(spaceId, 'payments'), {
@@ -209,7 +211,7 @@ export const create = (apiClient: ApiClient) => ({
    */
   listPeriods(
     spaceId: string,
-    params?: Partial<AccountingPeriodListParams>,
+    params?: AccountingPeriodListQuery,
     options?: RequestOptions
   ): Promise<AccountingPeriodList> {
     return apiClient.get<AccountingPeriodList>(spacePath(spaceId, 'periods'), {
@@ -446,7 +448,7 @@ export const create = (apiClient: ApiClient) => ({
   listTaxRegistrations(
     spaceId: string,
     companyId: string,
-    params?: Partial<TaxRegistrationListParams>,
+    params?: TaxRegistrationListQuery,
     options?: RequestOptions
   ): Promise<TaxRegistrationList> {
     return apiClient.get<TaxRegistrationList>(
