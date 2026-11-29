@@ -58,6 +58,8 @@ export type CompanyListParams = components['schemas']['CompanyListParams'];
 export type Document = components['schemas']['DocumentDto'];
 export type DocumentCreateDto = components['schemas']['DocumentCreateDto'];
 export type DocumentUpdateDto = components['schemas']['DocumentUpdateDto'];
+/** 409 body when a change to a locked document (GoBD Festschreibung) is refused */
+export type DocumentLockedResponse = components['schemas']['DocumentLockedResponse'];
 export type DocumentList = components['schemas']['DocumentList'];
 export type DocumentListParams = components['schemas']['DocumentListParams'];
 export type DocumentUploadResponse = components['schemas']['DocumentUploadResponseDto'];

@@ -976,6 +976,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/{spaceId}/documents/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get document history
+         * @description Lists every recorded change to the document, oldest first: who or what made it (user, API key, OAuth client, integration or system processing), when, and each field's old and new value. Entries cannot be changed or deleted.
+         */
+        get: operations["getHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{spaceId}/documents/{id}/retry": {
         parameters: {
             query?: never;
@@ -1463,6 +1483,26 @@ export interface paths {
          */
         post: operations["mfaRecovery"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/mfa/recovery-codes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Revoke MFA recovery codes
+         * @description Invalidates all remaining recovery codes of the authenticated user. Call this when two-factor authentication is turned off.
+         */
+        delete: operations["revokeMfaRecoveryCodes"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2592,11 +2632,15 @@ export interface components {
             referencedDocumentId?: string;
             fileName?: string;
             fileSource?: string;
+            fileSha256?: string;
+            originalFileSha256?: string;
             uploadSource?: string;
             /** Format: int32 */
             completionRate?: number;
             processed?: boolean;
             approved?: boolean;
+            lockReasons?: string[];
+            lockCorrectable?: boolean;
             /** Format: int32 */
             errorType?: number;
             errorMessage?: string;
@@ -2745,8 +2789,8 @@ export interface components {
         SpacePermissionDto: {
             role?: string;
             managerOrAdmin?: boolean;
-            admin?: boolean;
             manager?: boolean;
+            admin?: boolean;
             member?: boolean;
         };
         TagDto: {
@@ -3012,8 +3056,8 @@ export interface components {
             status?: "AUTO" | "OVERRIDDEN" | "NEEDS_REVIEW" | "SKIPPED" | "PENDING" | "ERROR";
             traceLog?: string[];
             invoiceWording?: string;
-            complete?: boolean;
             traceAsJson?: string;
+            complete?: boolean;
         };
         AccountingPeriodList: {
             items?: components["schemas"]["AccountingPeriodDto"][];
@@ -3404,6 +3448,30 @@ export interface components {
             fileSource?: string;
             uploadSource?: string;
         };
+        DocumentAuditEventDto: {
+            id?: string;
+            documentId?: string;
+            action?: string;
+            actorType?: string;
+            actorId?: string;
+            actorName?: string;
+            via?: string;
+            reason?: string;
+            changes?: components["schemas"]["JsonNode"];
+            /** Format: int64 */
+            created?: number;
+        };
+        DocumentAuditEventList: {
+            items?: components["schemas"]["DocumentAuditEventDto"][];
+            params?: components["schemas"]["ListParams"];
+        };
+        JsonNode: Record<string, never>;
+        DocumentLockedResponse: {
+            error?: string;
+            message?: string;
+            lockReasons?: string[];
+            correctable?: boolean;
+        };
         CurrencyTotals: {
             currency?: string;
             currencySymbol?: string;
@@ -3523,6 +3591,7 @@ export interface components {
             barcodes?: components["schemas"]["DocumentBarcodeDto"][];
             deleted?: boolean;
             duplicateOfId?: string;
+            correctionReason?: string;
         };
         DocumentUploadResponseDto: {
             id?: string;
@@ -3872,8 +3941,8 @@ export interface components {
             displayName?: string;
             valid?: boolean;
             validAndActivated?: boolean;
-            admin?: boolean;
             validProfile?: boolean;
+            admin?: boolean;
             initials?: string;
         };
         OrganizationMemberCreateDto: {
@@ -7578,6 +7647,16 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Document is locked (closed or locked period, posted, tax filed); booking changes need a correctionReason or are refused */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentLockedResponse"];
+                    "application/xml": components["schemas"]["DocumentLockedResponse"];
+                };
+            };
         };
     };
     remove_2: {
@@ -7622,6 +7701,16 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Document is locked (closed or locked period, posted, tax filed); booking changes need a correctionReason or are refused */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentLockedResponse"];
+                    "application/xml": components["schemas"]["DocumentLockedResponse"];
+                };
+            };
         };
     };
     getFileUrl: {
@@ -7662,6 +7751,53 @@ export interface operations {
                 content?: never;
             };
             /** @description Document or file not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    getHistory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Document ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document history */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentAuditEventList"];
+                    "application/xml": components["schemas"]["DocumentAuditEventList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient space permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Document not found */
             404: {
                 headers: {
                     [name: string]: unknown;
@@ -7714,6 +7850,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Document is locked (closed or locked period, posted, tax filed); booking changes need a correctionReason or are refused */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentLockedResponse"];
+                    "application/xml": components["schemas"]["DocumentLockedResponse"];
+                };
             };
         };
     };
@@ -9106,6 +9252,41 @@ export interface operations {
             };
             /** @description Internal server error */
             500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    revokeMfaRecoveryCodes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recovery codes revoked */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MfaRecoveryCountResponse"];
+                    "application/xml": components["schemas"]["MfaRecoveryCountResponse"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not an interactive session */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };
