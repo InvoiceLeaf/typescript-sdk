@@ -919,7 +919,7 @@ export interface paths {
         put?: never;
         /**
          * Attach a PDF to a document
-         * @description Stores a PDF as the file of a document that has none yet, for example an invoice entered by hand whose PDF was rendered from an invoice template. The file is stored and hashed like an upload and recorded in the document history; it is not read by AI processing. A document that already has a file, or that is locked, is refused. Allowed for managers of the space and for members on documents they created.
+         * @description Stores a PDF as the file of a document that has none yet, for example an invoice entered by hand whose PDF was rendered from an invoice template. The file is stored and hashed like an upload and recorded in the document history; it is not read by AI processing. A document in status DRAFT may replace its file this way (the previous file is deleted). A document that already has a file and is not a DRAFT, or that is locked, is refused. Allowed for managers of the space and for members on documents they created.
          */
         post: operations["attachFile"];
         delete?: never;
@@ -2933,10 +2933,10 @@ export interface components {
         };
         SpacePermissionDto: {
             role?: string;
-            managerOrAdmin?: boolean;
-            member?: boolean;
             manager?: boolean;
             admin?: boolean;
+            member?: boolean;
+            managerOrAdmin?: boolean;
         };
         TagDto: {
             id?: string;
@@ -3206,8 +3206,8 @@ export interface components {
             status?: "AUTO" | "OVERRIDDEN" | "NEEDS_REVIEW" | "SKIPPED" | "PENDING" | "ERROR";
             traceLog?: string[];
             invoiceWording?: string;
-            complete?: boolean;
             traceAsJson?: string;
+            complete?: boolean;
         };
         AccountingPeriodList: {
             items?: components["schemas"]["AccountingPeriodDto"][];
@@ -3508,8 +3508,8 @@ export interface components {
             parameters?: {
                 [key: string]: string;
             };
-            wildcardSubtype?: boolean;
             wildcardType?: boolean;
+            wildcardSubtype?: boolean;
         };
         MessageBodyWorkers: Record<string, never>;
         MultiPart: {
@@ -3706,8 +3706,8 @@ export interface components {
             compareStartDate?: string;
             compareEndDate?: string;
             baseCurrency?: string;
-            comparisonEnabled?: boolean;
             convertedMode?: boolean;
+            comparisonEnabled?: boolean;
             /** Format: int32 */
             offset?: number;
         };
@@ -4123,9 +4123,9 @@ export interface components {
             needsSetup?: boolean;
             displayName?: string;
             valid?: boolean;
-            validAndActivated?: boolean;
             validProfile?: boolean;
             admin?: boolean;
+            validAndActivated?: boolean;
             initials?: string;
         };
         OrganizationMemberCreateDto: {
@@ -4370,9 +4370,9 @@ export interface components {
             hasMore?: boolean;
             /** @description Error message if sync failed */
             error?: string;
+            success?: boolean;
             /** Format: int32 */
             totalProcessed?: number;
-            success?: boolean;
         };
         PlaidAccountUpdateDto: {
             syncEnabled?: boolean;
@@ -7783,7 +7783,7 @@ export interface operations {
                 };
                 content?: never;
             };
-            /** @description The document already has a file, or it is locked (closed or locked period, posted, tax filed) */
+            /** @description The document already has a file and is not a DRAFT, or it is locked (closed or locked period, posted, tax filed) */
             409: {
                 headers: {
                     [name: string]: unknown;
