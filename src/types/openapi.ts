@@ -3186,6 +3186,11 @@ export interface components {
             lines?: components["schemas"]["JournalEntryLineDto"][];
             canPost?: boolean;
             blockReason?: string;
+            /** @enum {string} */
+            blockReasonCode?: "ALREADY_POSTED" | "NO_INVOICE_DATE" | "PERIOD_CLOSED" | "PERIOD_LOCKED";
+            blockReasonParams?: {
+                [key: string]: string;
+            };
         };
         TaxDeterminationResult: {
             /** @enum {string} */
@@ -3477,8 +3482,8 @@ export interface components {
             value?: string;
             content?: Record<string, never>;
             fileName?: string;
-            simple?: boolean;
             formDataContentDisposition?: components["schemas"]["FormDataContentDisposition"];
+            simple?: boolean;
             parameterizedHeaders?: components["schemas"]["MultivaluedMapStringParameterizedHeader"];
         };
         FormDataContentDisposition: {
@@ -4119,8 +4124,8 @@ export interface components {
             displayName?: string;
             valid?: boolean;
             validAndActivated?: boolean;
-            admin?: boolean;
             validProfile?: boolean;
+            admin?: boolean;
             initials?: string;
         };
         OrganizationMemberCreateDto: {
