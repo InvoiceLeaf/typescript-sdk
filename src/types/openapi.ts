@@ -15,7 +15,7 @@ export interface paths {
         put?: never;
         /**
          * Allocate payment to documents
-         * @description Allocates a payment amount to one or more documents (invoices). Updates document payment status accordingly.
+         * @description Allocates a payment amount to one or more documents (invoices). Updates document payment status accordingly. Each document must be in the payment's currency, and an allocation may not exceed the document's open amount (its amount due, or its total when it has none, less the payments already allocated to it; 0.005 rounding tolerance). Any extra stays unallocated on the payment.
          */
         post: operations["allocatePayment"];
         delete?: never;
@@ -904,6 +904,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/{spaceId}/documents/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get document file
+         * @description Retrieves the original file (PDF or image) associated with the document.
+         */
+        get: operations["getFileUrl"];
+        put?: never;
+        /**
+         * Attach a PDF to a document
+         * @description Stores a PDF as the file of a document that has none yet, for example an invoice entered by hand whose PDF was rendered from an invoice template. The file is stored and hashed like an upload and recorded in the document history; it is not read by AI processing. A document that already has a file, or that is locked, is refused. Allowed for managers of the space and for members on documents they created.
+         */
+        post: operations["attachFile"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{spaceId}/documents": {
         parameters: {
             query?: never;
@@ -951,26 +975,6 @@ export interface paths {
          * @description Removes a document from the space. This is a soft delete operation.
          */
         delete: operations["remove_2"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/v1/spaces/{spaceId}/documents/{id}/file": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Get document file
-         * @description Retrieves the original file (PDF or image) associated with the document.
-         */
-        get: operations["getFileUrl"];
-        put?: never;
-        post?: never;
-        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1087,7 +1091,7 @@ export interface paths {
         put?: never;
         /**
          * Bulk upload document files
-         * @description Uploads multiple document files (PDFs or images) to the space at once. Each file will be queued for AI-powered processing to extract invoice data automatically.
+         * @description Uploads multiple document files (PDFs or images) to the space at once. Each file will be queued for AI-powered processing to extract invoice data automatically. Files that fail carry an errorCode; when the monthly document limit stops part of the batch, the response carries the upgrade details.
          */
         post: operations["uploadBulk"];
         delete?: never;
@@ -1668,6 +1672,126 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/auth/passkeys/authentication/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start a sign-in with a passkey or restore key
+         * @description Returns PublicKeyCredentialRequestOptionsJSON for a discoverable credential (no user is known yet). type is "passkey" (default) or "restore".
+         */
+        post: operations["passkeyAuthenticationOptions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/passkeys/authentication/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish a sign-in with a passkey or restore key
+         * @description Verifies the AuthenticationResponseJSON (sent as a string in response) and returns a Firebase custom token for signInWithCustomToken. A passkey sign-in requires user verification and counts as multi-factor.
+         */
+        post: operations["passkeyAuthenticationVerify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/passkeys/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Delete a passkey or restore key
+         * @description Deletes one of the signed-in user's keys. The Android app deletes its restore key on sign-out.
+         */
+        delete: operations["deletePasskey"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/passkeys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List passkeys
+         * @description The signed-in user's keys of one type, newest first. type defaults to passkey.
+         */
+        get: operations["listPasskeys"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/passkeys/registration/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start creating a passkey or restore key
+         * @description Returns PublicKeyCredentialCreationOptionsJSON for the signed-in user. type is "passkey" (default) or "restore" (Android restore key for zero-tap sign-in on a new device). The challenge is valid for five minutes. A passkey needs a Firebase sign-in from the last five minutes; otherwise the answer is 403 with error "requires_recent_login" and the client signs in again first.
+         */
+        post: operations["passkeyRegistrationOptions"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/auth/passkeys/registration/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish creating a passkey or restore key
+         * @description Verifies the RegistrationResponseJSON (sent as a string in response) against the challenge from registration/options and stores the public key.
+         */
+        post: operations["passkeyRegistrationVerify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{spaceId}/payment-methods": {
         parameters: {
             query?: never;
@@ -1751,7 +1875,7 @@ export interface paths {
         put?: never;
         /**
          * Create payment
-         * @description Creates a Payment entity from a bank transaction. Optionally links it to a document and marks the transaction as matched.
+         * @description Creates a Payment entity from a bank transaction. Optionally allocates it to a document, at most the document's open amount (any extra stays unallocated), and marks the transaction as matched. A document in another currency is rejected.
          */
         post: operations["createPaymentFromBankTransaction"];
         delete?: never;
@@ -2113,6 +2237,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/{spaceId}/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search a space
+         * @description Finds the documents (by invoice number, name, description, file name, supplier, receiver or total amount) and companies (by name, VAT ID, email or city) that contain every word of the query, best matches first. When no document contains the words, the documents closest in meaning are returned instead and `semantic` is true.
+         */
+        get: operations["search_5"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{id}/activate": {
         parameters: {
             query?: never;
@@ -2310,7 +2454,7 @@ export interface paths {
          * Search spaces
          * @description Searches for spaces using advanced filters and pagination.
          */
-        post: operations["search_5"];
+        post: operations["search_6"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2402,7 +2546,7 @@ export interface paths {
          * Search tags
          * @description Searches for tags using advanced filters and pagination.
          */
-        post: operations["search_6"];
+        post: operations["search_7"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2729,6 +2873,7 @@ export interface components {
             paymentMethod?: components["schemas"]["PaymentMethodDto"];
             reference?: string;
             bankAccount?: string;
+            direction?: string;
             status?: string;
             journalEntryId?: string;
             notes?: string;
@@ -2789,9 +2934,9 @@ export interface components {
         SpacePermissionDto: {
             role?: string;
             managerOrAdmin?: boolean;
+            member?: boolean;
             manager?: boolean;
             admin?: boolean;
-            member?: boolean;
         };
         TagDto: {
             id?: string;
@@ -2841,8 +2986,8 @@ export interface components {
             reference?: string;
             bankAccount?: string;
             notes?: string;
-            spaceId?: string;
             direction?: string;
+            spaceId?: string;
         };
         AccountingPeriodCreateDto: {
             spaceId?: string;
@@ -3056,8 +3201,8 @@ export interface components {
             status?: "AUTO" | "OVERRIDDEN" | "NEEDS_REVIEW" | "SKIPPED" | "PENDING" | "ERROR";
             traceLog?: string[];
             invoiceWording?: string;
-            traceAsJson?: string;
             complete?: boolean;
+            traceAsJson?: string;
         };
         AccountingPeriodList: {
             items?: components["schemas"]["AccountingPeriodDto"][];
@@ -3131,12 +3276,21 @@ export interface components {
             /** Format: int32 */
             offset?: number;
         };
+        PaymentCurrencyTotals: {
+            currency?: string;
+            /** Format: int32 */
+            count?: number;
+            totalAmount?: number;
+            totalAllocated?: number;
+            totalUnallocated?: number;
+        };
         PaymentList: {
             items?: components["schemas"]["PaymentDto"][];
             params?: components["schemas"]["ListParams"];
             totalAmount?: number;
             totalAllocated?: number;
             totalUnallocated?: number;
+            totalsByCurrency?: components["schemas"]["PaymentCurrencyTotals"][];
         };
         PaymentListParams: {
             search?: string;
@@ -3184,6 +3338,7 @@ export interface components {
             reference?: string;
             bankAccount?: string;
             notes?: string;
+            direction?: string;
         };
         TaxRegistrationUpdateDto: {
             taxSystem?: string;
@@ -3225,6 +3380,9 @@ export interface components {
             subscriptionActive?: boolean;
             cancelAtPeriodEnd?: boolean;
             portalAvailable?: boolean;
+            recommendedPlan?: string;
+            /** Format: int32 */
+            checkoutTrialDays?: number;
         };
         CheckoutCompleteDto: {
             sessionId?: string;
@@ -3232,10 +3390,14 @@ export interface components {
         CheckoutSessionDto: {
             sessionId?: string;
             url?: string;
+            clientSecret?: string;
+            publishableKey?: string;
         };
         CheckoutSessionRequestDto: {
             plan?: string;
             interval?: string;
+            returnTo?: string;
+            theme?: string;
         };
         PortalSessionDto: {
             url?: string;
@@ -3398,6 +3560,12 @@ export interface components {
             /** Format: int32 */
             offset?: number;
         };
+        DocumentLockedResponse: {
+            error?: string;
+            message?: string;
+            lockReasons?: string[];
+            correctable?: boolean;
+        };
         DocumentCreateDto: {
             description?: string;
             categoryId?: string;
@@ -3466,12 +3634,6 @@ export interface components {
             params?: components["schemas"]["ListParams"];
         };
         JsonNode: Record<string, never>;
-        DocumentLockedResponse: {
-            error?: string;
-            message?: string;
-            lockReasons?: string[];
-            correctable?: boolean;
-        };
         CurrencyTotals: {
             currency?: string;
             currencySymbol?: string;
@@ -3600,6 +3762,7 @@ export interface components {
             created?: number;
             status?: string;
             message?: string;
+            errorCode?: string;
         };
         BulkUploadResponse: {
             /** Format: int32 */
@@ -3609,6 +3772,18 @@ export interface components {
             /** Format: int32 */
             failedCount?: number;
             uploads?: components["schemas"]["DocumentUploadResponseDto"][];
+            upgrade?: components["schemas"]["UpgradeRequiredResponse"];
+        };
+        UpgradeRequiredResponse: {
+            error?: string;
+            message?: string;
+            feature?: string;
+            requiredPlan?: string;
+            currentPlan?: string;
+            /** Format: int64 */
+            limit?: number;
+            /** Format: int64 */
+            current?: number;
         };
         FileResponse: {
             name?: string;
@@ -3657,6 +3832,7 @@ export interface components {
             tagIds?: string[];
             userIds?: string[];
             documentIds?: string[];
+            invoiceTypeCodes?: string[];
             integrationInstallationId?: string;
             integrationExportId?: string;
             parameters?: {
@@ -3842,6 +4018,8 @@ export interface components {
             trialExpired?: boolean;
             /** Format: int32 */
             trialDaysRemaining?: number;
+            checkoutRequired?: boolean;
+            bankSyncEnabled?: boolean;
             /** Format: int32 */
             currentSpaces?: number;
             /** Format: int32 */
@@ -3941,8 +4119,8 @@ export interface components {
             displayName?: string;
             valid?: boolean;
             validAndActivated?: boolean;
-            validProfile?: boolean;
             admin?: boolean;
+            validProfile?: boolean;
             initials?: string;
         };
         OrganizationMemberCreateDto: {
@@ -3974,6 +4152,33 @@ export interface components {
             taxId?: string;
             country?: string;
             color?: string;
+        };
+        PasskeyOptionsRequest: {
+            type?: string;
+        };
+        PasskeySignInResponse: {
+            customToken?: string;
+        };
+        PasskeyAuthenticationRequest: {
+            response?: string;
+        };
+        PasskeyDto: {
+            id?: string;
+            type?: string;
+            name?: string;
+            backedUp?: boolean;
+            /** Format: int64 */
+            lastUsed?: number;
+            /** Format: int64 */
+            created?: number;
+        };
+        PasskeyList: {
+            items?: components["schemas"]["PasskeyDto"][];
+        };
+        PasskeyRegistrationRequest: {
+            type?: string;
+            name?: string;
+            response?: string;
         };
         PaymentMethodCreateDto: {
             spaceId?: string;
@@ -4253,6 +4458,38 @@ export interface components {
             version?: number;
             status?: string;
         };
+        SearchCompanyHitDto: {
+            id?: string;
+            name?: string;
+            city?: string;
+            country?: string;
+            countryIso?: string;
+            vatId?: string;
+            billingAddress?: boolean;
+            /** Format: int64 */
+            documentCount?: number;
+        };
+        SearchDocumentHitDto: {
+            id?: string;
+            displayName?: string;
+            invoiceId?: string;
+            invoiceDate?: string;
+            totalAmount?: number;
+            currency?: string;
+            fileName?: string;
+            supplierName?: string;
+            receiverName?: string;
+            processed?: boolean;
+            /** Format: int32 */
+            errorType?: number;
+            duplicate?: boolean;
+        };
+        SearchResultDto: {
+            query?: string;
+            documents?: components["schemas"]["SearchDocumentHitDto"][];
+            companies?: components["schemas"]["SearchCompanyHitDto"][];
+            semantic?: boolean;
+        };
         SpaceCreateDto: {
             name?: string;
             description?: string;
@@ -4287,6 +4524,7 @@ export interface components {
             defaultSupplierId?: string;
             defaultReceiverId?: string;
             permission?: components["schemas"]["SpacePermissionDto"];
+            invited?: boolean;
             /** Format: int64 */
             lastUpdate?: number;
             /** Format: int64 */
@@ -4611,7 +4849,7 @@ export interface operations {
                     "application/xml": components["schemas"]["PaymentDto"];
                 };
             };
-            /** @description Invalid allocation data or total exceeds payment amount */
+            /** @description Invalid allocation data, total exceeds payment amount, an allocation exceeds the document's open amount, or the document is in another currency */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -4706,8 +4944,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -4809,7 +5047,7 @@ export interface operations {
                 status?: string;
                 /** @description Filter by year (YYYY) */
                 year?: string;
-                /** @description Page number (0-based) */
+                /** @description Page number (1-based, 0 is treated as 1) */
                 page?: number;
                 /** @description Items per page */
                 limit?: number;
@@ -4909,7 +5147,7 @@ export interface operations {
                 countryCode?: string;
                 /** @description Filter by verification status */
                 verificationStatus?: string;
-                /** @description Page number (0-based) */
+                /** @description Page number (1-based, 0 is treated as 1) */
                 page?: number;
                 /** @description Items per page */
                 limit?: number;
@@ -6762,8 +7000,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -7064,8 +7302,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -7437,6 +7675,120 @@ export interface operations {
             };
         };
     };
+    getFileUrl: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Document ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Document file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/octet-stream": unknown;
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient space permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Document or file not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    attachFile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+                /** @description Document ID */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    file: components["schemas"]["FormDataContentDisposition"];
+                };
+            };
+        };
+        responses: {
+            /** @description The document with its new file */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentDto"];
+                };
+            };
+            /** @description No file, or the file is not a PDF */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient space permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Document not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description The document already has a file, or it is locked (closed or locked period, posted, tax filed) */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DocumentLockedResponse"];
+                };
+            };
+        };
+    };
     list_2: {
         parameters: {
             query?: {
@@ -7448,8 +7800,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -7710,52 +8062,6 @@ export interface operations {
                     "application/json": components["schemas"]["DocumentLockedResponse"];
                     "application/xml": components["schemas"]["DocumentLockedResponse"];
                 };
-            };
-        };
-    };
-    getFileUrl: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                /** @description Space ID */
-                spaceId: string;
-                /** @description Document ID */
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Document file */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/octet-stream": unknown;
-                };
-            };
-            /** @description Not authorized */
-            401: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Forbidden - insufficient space permission */
-            403: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-            /** @description Document or file not found */
-            404: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };
@@ -8053,6 +8359,13 @@ export interface operations {
                 };
                 content?: never;
             };
+            /** @description Monthly document limit reached before any file was uploaded */
+            402: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
             /** @description Forbidden - insufficient space permission */
             403: {
                 headers: {
@@ -8117,8 +8430,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -8410,8 +8723,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -8847,7 +9160,7 @@ export interface operations {
                 sort?: string;
                 /** @description Sort order */
                 order?: string;
-                /** @description Page number */
+                /** @description Page number (1-based, 0 is treated as 1) */
                 page?: number;
                 /** @description Items per page */
                 limit?: number;
@@ -9305,8 +9618,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -9584,8 +9897,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -9691,8 +10004,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -9905,6 +10218,216 @@ export interface operations {
             };
         };
     };
+    passkeyAuthenticationOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Key type */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PasskeyOptionsRequest"];
+            };
+        };
+        responses: {
+            /** @description Request options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    passkeyAuthenticationVerify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Authentication response */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasskeyAuthenticationRequest"];
+            };
+        };
+        responses: {
+            /** @description Signed in */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PasskeySignInResponse"];
+                };
+            };
+            /** @description The response does not verify */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Too many attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    deletePasskey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Key id */
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Deleted: {"deleted": true} */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listPasskeys: {
+        parameters: {
+            query?: {
+                /** @description passkey or restore */
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Passkeys */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PasskeyList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    passkeyRegistrationOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Key type */
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PasskeyOptionsRequest"];
+            };
+        };
+        responses: {
+            /** @description Creation options */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description requires_recent_login: sign in again first */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    passkeyRegistrationVerify: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Registration response */
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PasskeyRegistrationRequest"];
+            };
+        };
+        responses: {
+            /** @description Key stored */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PasskeyDto"];
+                };
+            };
+            /** @description The response does not verify */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     list_4: {
         parameters: {
             query?: {
@@ -9916,8 +10439,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -11316,6 +11839,51 @@ export interface operations {
             };
         };
     };
+    search_5: {
+        parameters: {
+            query: {
+                /** @description Search text, at least 2 characters */
+                q: string;
+                /**
+                 * @description Hits per type, 1 to 10
+                 * @example 5
+                 */
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                /** @description Space ID */
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Search result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResultDto"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Forbidden - insufficient space permission */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     activate: {
         parameters: {
             query?: never;
@@ -11429,8 +11997,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -11708,8 +12276,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -11989,7 +12557,7 @@ export interface operations {
             };
         };
     };
-    search_5: {
+    search_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -12068,8 +12636,8 @@ export interface operations {
                 /** @description Sort order */
                 order?: "asc" | "desc";
                 /**
-                 * @description Page number (0-based)
-                 * @example 0
+                 * @description Page number (1-based, 0 is treated as 1)
+                 * @example 1
                  */
                 page?: number;
                 /**
@@ -12315,7 +12883,7 @@ export interface operations {
             };
         };
     };
-    search_6: {
+    search_7: {
         parameters: {
             query?: never;
             header?: never;

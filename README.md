@@ -74,6 +74,7 @@ const tokenClient = new InvoiceLeafClient({
 - `paymentMethods`
 - `profiles`
 - `reminders`
+- `search`
 - `spaces`
 - `spaceMembers`
 - `statistics`

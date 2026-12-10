@@ -21,6 +21,7 @@ import {
   createPaymentMethodService,
   createProfileService,
   createReminderService,
+  createSearchService,
   createSpaceMemberService,
   createSpaceService,
   createStatisticsService,
@@ -59,6 +60,7 @@ export class InvoiceLeafClient {
   public readonly paymentMethods: ReturnType<typeof createPaymentMethodService>;
   public readonly profiles: ReturnType<typeof createProfileService>;
   public readonly reminders: ReturnType<typeof createReminderService>;
+  public readonly search: ReturnType<typeof createSearchService>;
   public readonly spaces: ReturnType<typeof createSpaceService>;
   public readonly spaceMembers: ReturnType<typeof createSpaceMemberService>;
   public readonly statistics: ReturnType<typeof createStatisticsService>;
@@ -92,6 +94,7 @@ export class InvoiceLeafClient {
     this.paymentMethods = createPaymentMethodService(this.apiClient);
     this.profiles = createProfileService(this.apiClient);
     this.reminders = createReminderService(this.apiClient);
+    this.search = createSearchService(this.apiClient);
     this.spaces = createSpaceService(this.apiClient);
     this.spaceMembers = createSpaceMemberService(this.apiClient);
     this.statistics = createStatisticsService(this.apiClient);

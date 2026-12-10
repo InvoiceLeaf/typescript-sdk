@@ -13,6 +13,7 @@ export { create as createOrganizationService } from './organization.service';
 export { create as createPaymentMethodService } from './payment-method.service';
 export { create as createProfileService } from './profile.service';
 export { create as createReminderService } from './reminder.service';
+export { create as createSearchService } from './search.service';
 export { create as createSpaceMemberService } from './space-member.service';
 export { create as createSpaceService } from './space.service';
 export { create as createStatisticsService } from './statistics.service';

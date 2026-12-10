@@ -15,6 +15,7 @@ import type {
   IntegrationList,
   IntegrationListParams,
   IntegrationUpdateDto,
+  IntegrationVersionSubmitDto,
 } from '../types/integration';
 
 const BASE = 'integrations';
@@ -64,6 +65,11 @@ export const create = (apiClient: ApiClient) => ({
     return apiClient.post<Integration>(BASE, data, options);
   },
 
+  /**
+   * Updates an integration. On a PUBLISHED or DISABLED integration only a
+   * platform admin may change `packageSource`, `packageVersion` or `iconUrl`;
+   * the author submits those with {@link submitUpdate} instead.
+   */
   update(
     id: string,
     data: IntegrationUpdateDto,
@@ -86,5 +92,26 @@ export const create = (apiClient: ApiClient) => ({
    */
   refreshManifest(id: string, options?: RequestOptions): Promise<Integration> {
     return apiClient.post<Integration>(path(id, 'refresh-manifest'), undefined, options);
+  },
+
+  /**
+   * Submits a new npm package, exact version or icon for a PUBLISHED
+   * integration. It waits in the `pending*` fields until a platform admin
+   * approves it; the live version stays in use until then. Submitting again
+   * replaces the pending update. Author or admin.
+   */
+  submitUpdate(
+    id: string,
+    data: IntegrationVersionSubmitDto,
+    options?: RequestOptions
+  ): Promise<Integration> {
+    return apiClient.post<Integration>(path(id, 'submit-update'), data, options);
+  },
+
+  /**
+   * Withdraws the update waiting for approval. Author or admin.
+   */
+  withdrawUpdate(id: string, options?: RequestOptions): Promise<Integration> {
+    return apiClient.post<Integration>(path(id, 'withdraw-update'), undefined, options);
   },
 });

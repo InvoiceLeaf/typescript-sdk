@@ -67,6 +67,11 @@ export type BulkUploadResponse = components['schemas']['BulkUploadResponse'];
 
 // Export
 export type Export = components['schemas']['ExportDto'];
+/**
+ * `format` is `xls` (default), `csv`, `zip` or `gdpdu`; `pdf` is refused with
+ * 400. `invoiceTypeCodes` limits the export to documents with those UNTDID 1001
+ * invoice type codes, such as `380` (invoice) or `381` (credit note).
+ */
 export type ExportCreateDto = components['schemas']['ExportCreateDto'];
 export type ExportList = components['schemas']['ExportList'];
 export type ExportListParams = components['schemas']['ExportListParams'];
@@ -117,6 +122,12 @@ export type ReminderList = components['schemas']['ReminderList'];
 export type ReminderListParams = components['schemas']['ReminderListParams'];
 export type ReminderListQuery = QueryOf<'/v1/spaces/{spaceId}/reminders'>;
 
+// Search
+export type SearchResult = components['schemas']['SearchResultDto'];
+export type SearchDocumentHit = components['schemas']['SearchDocumentHitDto'];
+/** `countryIso` is the ISO 3166-1 alpha-2 code, for a country name in the reader's language */
+export type SearchCompanyHit = components['schemas']['SearchCompanyHitDto'];
+
 // Space
 export type Space = components['schemas']['SpaceDto'];
 export type SpaceCreateDto = components['schemas']['SpaceCreateDto'];
@@ -154,10 +165,17 @@ export type TagList = components['schemas']['TagList'];
 export type TagListParams = components['schemas']['TagListParams'];
 
 // Accounting
+/** `direction` is `INCOMING` (a customer paid you) or `OUTGOING` (you paid a supplier) */
 export type Payment = components['schemas']['PaymentDto'];
 export type PaymentCreateDto = components['schemas']['PaymentCreateDto'];
 export type PaymentUpdateDto = components['schemas']['PaymentUpdateDto'];
+/**
+ * `totalsByCurrency` sums every matching payment (all pages), one entry per
+ * currency. `totalAmount`, `totalAllocated` and `totalUnallocated` are only set
+ * when the payments are in a single currency.
+ */
 export type PaymentList = components['schemas']['PaymentList'];
+export type PaymentCurrencyTotals = components['schemas']['PaymentCurrencyTotals'];
 export type PaymentListParams = components['schemas']['PaymentListParams'];
 export type PaymentAllocation = components['schemas']['PaymentAllocationDto'];
 export type AllocationCreateDto = components['schemas']['AllocationCreateDto'];

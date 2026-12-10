@@ -111,6 +111,26 @@ export const create = (apiClient: ApiClient) => ({
     return apiClient.downloadFile(spacePath(spaceId, documentId, 'file'), options);
   },
 
+  /**
+   * Attaches a PDF to a document that has no file yet, such as an invoice
+   * created from data whose PDF was rendered from an invoice template. The
+   * file is not read by AI processing. Fails with 400 when the file is not a
+   * PDF and with 409 when the document already has a file or is locked.
+   */
+  attachFile(
+    spaceId: string,
+    documentId: string,
+    file: File,
+    options?: UploadOptions
+  ): Promise<Document> {
+    return apiClient.uploadFile<Document>(
+      spacePath(spaceId, documentId, 'file'),
+      file,
+      undefined,
+      options
+    );
+  },
+
   streamStatus(
     spaceId: string,
     documentId: string,
