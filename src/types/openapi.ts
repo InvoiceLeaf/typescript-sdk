@@ -2317,6 +2317,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/invitations/{invitationId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept space invitation
+         * @description Accepts an invitation of the current user, who becomes a member of the space. Only for signed-in users, not for API keys.
+         */
+        post: operations["acceptSpaceInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{id}/activate": {
         parameters: {
             query?: never;
@@ -2381,6 +2401,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/spaces/invitations/{invitationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Decline space invitation
+         * @description Declines an invitation of the current user.
+         */
+        delete: operations["declineSpaceInvitation"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/spaces/{spaceId}/members/{id}": {
         parameters: {
             query?: never;
@@ -2395,13 +2435,13 @@ export interface paths {
         get: operations["getMember"];
         /**
          * Update member
-         * @description Updates a space member's role, permissions, or other attributes. Requires ADMIN permission.
+         * @description Updates the role, permissions, or other attributes of a space member or a pending invitation. Requires ADMIN permission.
          */
         put: operations["updateMember_1"];
         post?: never;
         /**
          * Remove member
-         * @description Removes a member from the space. Requires ADMIN permission.
+         * @description Removes a member from the space or withdraws a pending invitation. Requires ADMIN permission.
          */
         delete: operations["removeMember_1"];
         options?: never;
@@ -2438,13 +2478,13 @@ export interface paths {
         };
         /**
          * List space members
-         * @description Lists all members of the specified space with pagination support.
+         * @description Lists all members of the specified space with pagination support. People who are invited and have not joined yet are marked as invited.
          */
         get: operations["getMembers"];
         put?: never;
         /**
          * Register new space member
-         * @description Invites or registers a new member to the space. Requires ADMIN permission.
+         * @description Invites a person to the space. Requires ADMIN permission. A person without an account joins by signing up, a person with one by accepting the invitation. Until then the member list shows only what was entered here.
          */
         post: operations["registerMember"];
         delete?: never;
@@ -2495,6 +2535,26 @@ export interface paths {
          * @description Searches for space members using advanced filters and pagination.
          */
         post: operations["listMembers_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/spaces/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List own space invitations
+         * @description Lists the space invitations the current user has neither accepted nor declined.
+         */
+        get: operations["listSpaceInvitations"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3266,8 +3326,8 @@ export interface components {
             status?: "AUTO" | "OVERRIDDEN" | "NEEDS_REVIEW" | "SKIPPED" | "PENDING" | "ERROR";
             traceLog?: string[];
             invoiceWording?: string;
-            complete?: boolean;
             traceAsJson?: string;
+            complete?: boolean;
         };
         AccountingPeriodList: {
             items?: components["schemas"]["AccountingPeriodDto"][];
@@ -3542,8 +3602,8 @@ export interface components {
             value?: string;
             content?: Record<string, never>;
             fileName?: string;
-            formDataContentDisposition?: components["schemas"]["FormDataContentDisposition"];
             simple?: boolean;
+            formDataContentDisposition?: components["schemas"]["FormDataContentDisposition"];
             parameterizedHeaders?: components["schemas"]["MultivaluedMapStringParameterizedHeader"];
         };
         FormDataContentDisposition: {
@@ -3766,8 +3826,8 @@ export interface components {
             compareStartDate?: string;
             compareEndDate?: string;
             baseCurrency?: string;
-            convertedMode?: boolean;
             comparisonEnabled?: boolean;
+            convertedMode?: boolean;
             /** Format: int32 */
             offset?: number;
         };
@@ -4629,6 +4689,18 @@ export interface components {
             deleted?: boolean;
             /** Format: int32 */
             offset?: number;
+        };
+        SpaceInvitationDto: {
+            id?: string;
+            spaceName?: string;
+            invitedByEmail?: string;
+            permission?: components["schemas"]["SpacePermissionDto"];
+            /** Format: int64 */
+            created?: number;
+        };
+        SpaceInvitationList: {
+            items?: components["schemas"]["SpaceInvitationDto"][];
+            params?: components["schemas"]["ListParams"];
         };
         SpaceList: {
             items?: components["schemas"]["SpaceDto"][];
@@ -12067,6 +12139,48 @@ export interface operations {
             };
         };
     };
+    acceptSpaceInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invitation ID */
+                invitationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitation accepted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invitation not found */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a signed-in user */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     activate: {
         parameters: {
             query?: never;
@@ -12241,6 +12355,41 @@ export interface operations {
                 };
             };
             /** @description Invalid space data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    declineSpaceInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invitation ID */
+                invitationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitation declined */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invitation not found */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -12733,6 +12882,34 @@ export interface operations {
             };
             /** @description Forbidden - insufficient space permission */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listSpaceInvitations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pending invitations */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpaceInvitationList"];
+                    "application/xml": components["schemas"]["SpaceInvitationList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
