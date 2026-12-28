@@ -1512,6 +1512,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/organizations/invitations/{invitationId}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept invitation
+         * @description Accepts an invitation of the current user, who becomes a member of the organization. Only for signed-in users, not for API keys.
+         */
+        post: operations["acceptInvitation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/organizations": {
         parameters: {
             query?: never;
@@ -1531,6 +1551,26 @@ export interface paths {
          */
         post: operations["createOrganization"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/invitations/{invitationId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /**
+         * Decline invitation
+         * @description Declines an invitation of the current user.
+         */
+        delete: operations["declineInvitation"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1599,9 +1639,29 @@ export interface paths {
         put?: never;
         /**
          * Invite member
-         * @description Invites a new member to the organization. Requires ADMIN permission.
+         * @description Invites a person who has an account to the organization. Requires ADMIN permission. The invitation is pending, and shows only the email address, until the person accepts it.
          */
         post: operations["inviteMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/organizations/invitations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List own invitations
+         * @description Lists the organization invitations the current user has neither accepted nor declined.
+         */
+        get: operations["listInvitations"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -3206,8 +3266,8 @@ export interface components {
             status?: "AUTO" | "OVERRIDDEN" | "NEEDS_REVIEW" | "SKIPPED" | "PENDING" | "ERROR";
             traceLog?: string[];
             invoiceWording?: string;
-            traceAsJson?: string;
             complete?: boolean;
+            traceAsJson?: string;
         };
         AccountingPeriodList: {
             items?: components["schemas"]["AccountingPeriodDto"][];
@@ -4132,6 +4192,19 @@ export interface components {
             email?: string;
             /** Format: int32 */
             permission?: number;
+        };
+        OrganizationInvitationDto: {
+            id?: string;
+            organizationName?: string;
+            invitedByEmail?: string;
+            /** Format: int32 */
+            permission?: number;
+            /** Format: date-time */
+            invitedAt?: string;
+        };
+        OrganizationInvitationList: {
+            items?: components["schemas"]["OrganizationInvitationDto"][];
+            params?: components["schemas"]["ListParams"];
         };
         OrganizationMemberList: {
             items?: components["schemas"]["OrganizationMemberDto"][];
@@ -9612,6 +9685,48 @@ export interface operations {
             };
         };
     };
+    acceptInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invitation ID */
+                invitationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitation accepted */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invitation not found */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not a signed-in user */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     listOrganizations: {
         parameters: {
             query?: {
@@ -9684,6 +9799,41 @@ export interface operations {
                 };
             };
             /** @description Invalid organization data */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not authorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    declineInvitation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Invitation ID */
+                invitationId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Invitation declined */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Invitation not found */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -9991,6 +10141,34 @@ export interface operations {
             };
             /** @description Insufficient permission */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    listInvitations: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Pending invitations */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrganizationInvitationList"];
+                    "application/xml": components["schemas"]["OrganizationInvitationList"];
+                };
+            };
+            /** @description Not authorized */
+            401: {
                 headers: {
                     [name: string]: unknown;
                 };
